@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makerguard.dev/schemas/diagnostic-invocation-error.schema.json",
+  "title": "MakerGuard Invocation Error",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/preflightInvocationError"
+    },
+    {
+      "$ref": "#/$defs/diagnosticInvocationError"
+    }
+  ],
+  "$defs": {
+    "preflightErrorCode": {
+      "enum": [
+        "PREFLIGHT_FORMAT_UNSUPPORTED",
+        "PREFLIGHT_PROJECT_TYPE_UNSUPPORTED",
+        "PREFLIGHT_TARGET_PLATFORM_UNSUPPORTED",
+        "PREFLIGHT_LINE_ENDING_POLICY_UNSUPPORTED",
+        "PROJECT_PATH_NOT_FILESYSTEM",
+        "PROJECT_PATH_REMOTE_UNSUPPORTED",
+        "PROJECT_PATH_REPARSE_REFUSED",
+        "PROJECT_PATH_NOT_DIRECTORY",
+        "PROJECT_PATH_UNAVAILABLE",
+        "PREFLIGHT_REPORT_TOO_LARGE",
+        "PREFLIGHT_INTERNAL_ERROR"
+      ]
+    },
+    "diagnosticErrorCode": {
+      "enum": [
+        "DIAGNOSTIC_FORMAT_UNSUPPORTED",
+        "PROJECT_PATH_NOT_FILESYSTEM",
+        "PROJECT_PATH_REMOTE_UNSUPPORTED",
+        "PROJECT_PATH_REPARSE_REFUSED",
+        "PROJECT_PATH_NOT_DIRECTORY",
+        "PROJECT_PATH_UNAVAILABLE",
+        "DIAGNOSTIC_INTERNAL_ERROR"
+      ]
+    },
+    "preflightInvocationError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "preflightVersion",
+        "ok",
+        "errorCode"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "preflightVersion": {
+          "const": "V1.8-B1-R0"
+        },
+        "ok": {
+          "const": false
+        },
+        "errorCode": {
+          "$ref": "#/$defs/preflightErrorCode"
+        }
+      }
+    },
+    "diagnosticInvocationError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "diagnosticVersion",
+        "ok",
+        "errorCode"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "diagnosticVersion": {
+          "const": "V1.7-B1-D3"
+        },
+        "ok": {
+          "const": false
+        },
+        "errorCode": {
+          "$ref": "#/$defs/diagnosticErrorCode"
+        }
+      }
+    }
+  }
+}

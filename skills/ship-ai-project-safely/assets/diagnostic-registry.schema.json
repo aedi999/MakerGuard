@@ -1,0 +1,510 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makerguard.dev/schemas/diagnostic-registry.schema.json",
+  "title": "MakerGuard Diagnostic Protocol Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "registryVersion",
+    "executionAvailability",
+    "supportedProtocolVersions",
+    "declaredCounts",
+    "hostCodeExpansion",
+    "stateEnums",
+    "codeEntries",
+    "actionEntries",
+    "emissionContexts"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "registryVersion": {
+      "const": "V1.9-B1-C0a"
+    },
+    "executionAvailability": {
+      "const": "NOT_IMPLEMENTED"
+    },
+    "supportedProtocolVersions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preflightVersion",
+        "diagnosticVersion"
+      ],
+      "properties": {
+        "preflightVersion": {
+          "const": "V1.8-B1-R0"
+        },
+        "diagnosticVersion": {
+          "const": "V1.7-B1-D3"
+        }
+      }
+    },
+    "declaredCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preflightReasonCodes",
+        "diagnosticCodes",
+        "preflightInvocationErrors",
+        "diagnosticInvocationErrors",
+        "totalCodeEntries",
+        "actionIds"
+      ],
+      "properties": {
+        "preflightReasonCodes": {
+          "const": 92
+        },
+        "diagnosticCodes": {
+          "const": 108
+        },
+        "preflightInvocationErrors": {
+          "const": 11
+        },
+        "diagnosticInvocationErrors": {
+          "const": 7
+        },
+        "totalCodeEntries": {
+          "const": 218
+        },
+        "actionIds": {
+          "const": 30
+        }
+      }
+    },
+    "hostCodeExpansion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tools",
+        "suffixes"
+      ],
+      "properties": {
+        "tools": {
+          "const": [
+            "DOCKER",
+            "GIT",
+            "JAVA",
+            "NODE",
+            "NPM",
+            "PYTHON",
+            "WSL"
+          ]
+        },
+        "suffixes": {
+          "const": [
+            "MISSING",
+            "MULTIPLE",
+            "PROJECT_SHADOW",
+            "VERSION_FAILED",
+            "VERSION_UNAVAILABLE"
+          ]
+        }
+      }
+    },
+    "stateEnums": {
+      "$ref": "#/$defs/stateEnums"
+    },
+    "codeEntries": {
+      "type": "array",
+      "minItems": 218,
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/codeEntry"
+      }
+    },
+    "actionEntries": {
+      "type": "array",
+      "minItems": 30,
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/actionEntry"
+      }
+    },
+    "emissionContexts": {
+      "type": "array",
+      "minItems": 218,
+      "maxItems": 512,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/preflightCheckContext"
+          },
+          {
+            "$ref": "#/$defs/preflightActionContext"
+          },
+          {
+            "$ref": "#/$defs/diagnosticContext"
+          },
+          {
+            "$ref": "#/$defs/invocationErrorContext"
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "sourceSurface": {
+      "enum": [
+        "PREFLIGHT_REASON",
+        "DIAGNOSTIC_CODE",
+        "PREFLIGHT_INVOCATION_ERROR",
+        "DIAGNOSTIC_INVOCATION_ERROR"
+      ]
+    },
+    "code": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 96,
+      "pattern": "^[A-Z][A-Z0-9_.]*$"
+    },
+    "category": {
+      "enum": [
+        "INPUT",
+        "HOST",
+        "CONFIG",
+        "DEPENDENCY",
+        "SHELL",
+        "HOST_ENV",
+        "ENCODING",
+        "SHELL_SEMANTICS",
+        "INVOCATION"
+      ]
+    },
+    "codeEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceSurface",
+        "code",
+        "categories",
+        "treatmentRequirement"
+      ],
+      "properties": {
+        "sourceSurface": {
+          "$ref": "#/$defs/sourceSurface"
+        },
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/category"
+          }
+        },
+        "treatmentRequirement": {
+          "enum": [
+            "NONE",
+            "OPTIONAL",
+            "REQUIRED"
+          ]
+        }
+      }
+    },
+    "actionEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actionId"
+      ],
+      "properties": {
+        "actionId": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$",
+          "minLength": 3,
+          "maxLength": 96
+        }
+      }
+    },
+    "linkedAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actionId",
+        "actionReasonCode",
+        "category",
+        "requirement",
+        "artifact"
+      ],
+      "properties": {
+        "actionId": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "actionReasonCode": {
+          "$ref": "#/$defs/code"
+        },
+        "category": {
+          "enum": [
+            "INPUT",
+            "HOST",
+            "CONFIG",
+            "DEPENDENCY",
+            "SHELL"
+          ]
+        },
+        "requirement": {
+          "enum": [
+            "REQUIRED",
+            "GUIDANCE"
+          ]
+        },
+        "artifact": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      }
+    },
+    "preflightCheckContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "sourceSurface",
+        "code",
+        "checkId",
+        "category",
+        "reportStatus",
+        "linkedActions"
+      ],
+      "properties": {
+        "kind": {
+          "const": "PREFLIGHT_CHECK"
+        },
+        "sourceSurface": {
+          "const": "PREFLIGHT_REASON"
+        },
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "checkId": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_.]*$"
+        },
+        "category": {
+          "enum": [
+            "INPUT",
+            "HOST",
+            "CONFIG",
+            "DEPENDENCY",
+            "SHELL"
+          ]
+        },
+        "reportStatus": {
+          "enum": [
+            "PASS",
+            "ACTION_REQUIRED",
+            "DECISION_REQUIRED",
+            "BLOCKED",
+            "NOT_APPLICABLE",
+            "GUIDANCE"
+          ]
+        },
+        "linkedActions": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/linkedAction"
+          }
+        }
+      }
+    },
+    "preflightActionContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "sourceSurface",
+        "code",
+        "actionId",
+        "category",
+        "requirement",
+        "artifact"
+      ],
+      "properties": {
+        "kind": {
+          "const": "PREFLIGHT_ACTION"
+        },
+        "sourceSurface": {
+          "const": "PREFLIGHT_REASON"
+        },
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "actionId": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "category": {
+          "enum": [
+            "INPUT",
+            "HOST",
+            "CONFIG",
+            "DEPENDENCY",
+            "SHELL"
+          ]
+        },
+        "requirement": {
+          "enum": [
+            "REQUIRED",
+            "GUIDANCE"
+          ]
+        },
+        "artifact": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      }
+    },
+    "diagnosticContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "sourceSurface",
+        "code",
+        "category",
+        "severity",
+        "issueKind",
+        "allowedReportLocations"
+      ],
+      "properties": {
+        "kind": {
+          "const": "DIAGNOSTIC"
+        },
+        "sourceSurface": {
+          "const": "DIAGNOSTIC_CODE"
+        },
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "category": {
+          "enum": [
+            "HOST_ENV",
+            "DEPENDENCY",
+            "ENCODING",
+            "SHELL_SEMANTICS"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "ERROR",
+            "WARNING",
+            "INFO"
+          ]
+        },
+        "issueKind": {
+          "enum": [
+            "HOST_ENVIRONMENT",
+            "DEPENDENCY_METADATA",
+            "ENCODING_ANALYSIS",
+            "SHELL_AST",
+            "COVERAGE_LIMIT"
+          ]
+        },
+        "allowedReportLocations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "FINDINGS",
+              "FILE_ANALYSIS_ISSUE",
+              "SHELL_ANALYSIS_ISSUE"
+            ]
+          }
+        }
+      }
+    },
+    "invocationErrorContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "sourceSurface",
+        "code"
+      ],
+      "properties": {
+        "kind": {
+          "const": "INVOCATION_ERROR"
+        },
+        "sourceSurface": {
+          "enum": [
+            "PREFLIGHT_INVOCATION_ERROR",
+            "DIAGNOSTIC_INVOCATION_ERROR"
+          ]
+        },
+        "code": {
+          "$ref": "#/$defs/code"
+        }
+      }
+    },
+    "stateEnums": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preflightReadiness",
+        "preflightDisposition",
+        "preflightCheckStatus",
+        "diagnosticResultCode",
+        "diagnosticDisposition",
+        "diagnosticSeverity"
+      ],
+      "properties": {
+        "preflightReadiness": {
+          "const": [
+            "ACTIONS_REQUIRED",
+            "BLOCKED",
+            "DECISIONS_REQUIRED",
+            "READY"
+          ]
+        },
+        "preflightDisposition": {
+          "const": [
+            "CONTINUE",
+            "HOLD"
+          ]
+        },
+        "preflightCheckStatus": {
+          "const": [
+            "ACTION_REQUIRED",
+            "BLOCKED",
+            "DECISION_REQUIRED",
+            "GUIDANCE",
+            "NOT_APPLICABLE",
+            "PASS"
+          ]
+        },
+        "diagnosticResultCode": {
+          "const": [
+            "ISSUES_FOUND",
+            "PASS",
+            "WARNINGS"
+          ]
+        },
+        "diagnosticDisposition": {
+          "const": [
+            "CONTINUE",
+            "HOLD"
+          ]
+        },
+        "diagnosticSeverity": {
+          "const": [
+            "ERROR",
+            "INFO",
+            "WARNING"
+          ]
+        }
+      }
+    }
+  }
+}

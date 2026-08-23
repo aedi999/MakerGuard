@@ -1,0 +1,1654 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makerguard.local/schemas/diagnostic-report.schema.json",
+  "title": "MakerGuard V1.7-B1-D3 read-only diagnostic report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "diagnosticVersion",
+    "generatedAt",
+    "mode",
+    "resultCode",
+    "project",
+    "host",
+    "dependencies",
+    "fileAnalysis",
+    "shellAnalysis",
+    "findings",
+    "summary",
+    "safety"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.2.1"
+    },
+    "diagnosticVersion": {
+      "const": "V1.7-B1-D3"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "mode": {
+      "const": "READ_ONLY"
+    },
+    "resultCode": {
+      "enum": [
+        "PASS",
+        "WARNINGS",
+        "ISSUES_FOUND"
+      ]
+    },
+    "project": {
+      "$ref": "#/$defs/project"
+    },
+    "host": {
+      "$ref": "#/$defs/host"
+    },
+    "dependencies": {
+      "$ref": "#/$defs/dependencies"
+    },
+    "fileAnalysis": {
+      "$ref": "#/$defs/fileAnalysis"
+    },
+    "shellAnalysis": {
+      "$ref": "#/$defs/shellAnalysis"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "summary": {
+      "$ref": "#/$defs/summary"
+    },
+    "safety": {
+      "$ref": "#/$defs/safety"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "summary": {
+            "properties": {
+              "errorCount": {
+                "minimum": 1
+              }
+            },
+            "required": [
+              "errorCount"
+            ]
+          }
+        },
+        "required": [
+          "summary"
+        ]
+      },
+      "then": {
+        "properties": {
+          "resultCode": {
+            "const": "ISSUES_FOUND"
+          },
+          "summary": {
+            "properties": {
+              "overallDisposition": {
+                "const": "HOLD"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "summary": {
+            "properties": {
+              "overallDisposition": {
+                "const": "CONTINUE"
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "summary": {
+                  "properties": {
+                    "warningCount": {
+                      "minimum": 1
+                    }
+                  },
+                  "required": [
+                    "warningCount"
+                  ]
+                }
+              },
+              "required": [
+                "summary"
+              ]
+            },
+            "then": {
+              "properties": {
+                "resultCode": {
+                  "const": "WARNINGS"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "resultCode": {
+                  "const": "PASS"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "project": {
+            "properties": {
+              "projectType": {
+                "const": "NODE"
+              }
+            },
+            "required": [
+              "projectType"
+            ]
+          }
+        },
+        "required": [
+          "project"
+        ]
+      },
+      "then": {
+        "properties": {
+          "dependencies": {
+            "properties": {
+              "applicable": {
+                "const": true
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "dependencies": {
+            "properties": {
+              "applicable": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "diagnosticCode": {
+      "enum": [
+        "DEPENDENCY.DECLARATION_SHAPE_INVALID",
+        "DEPENDENCY.DECLARED_MANAGER_MISMATCH",
+        "DEPENDENCY.DIRECT_DEPENDENCY_LIMIT_EXCEEDED",
+        "DEPENDENCY.DIRECT_DEPENDENCY_MISSING",
+        "DEPENDENCY.ENGINES_SHAPE_INVALID",
+        "DEPENDENCY.INSTALLED_METADATA_INVALID",
+        "DEPENDENCY.INSTALLED_VERSION_MISMATCH",
+        "DEPENDENCY.LOCKFILE_CONTENT_NOT_PROBED",
+        "DEPENDENCY.LOCKFILE_MISSING",
+        "DEPENDENCY.LOCKFILE_SPEC_MISMATCH",
+        "DEPENDENCY.MULTIPLE_NPM_LOCKFILES",
+        "DEPENDENCY.MULTIPLE_PACKAGE_MANAGERS",
+        "DEPENDENCY.NODE_ENGINE_MISMATCH",
+        "DEPENDENCY.NODE_ENGINE_RANGE_REDACTED",
+        "DEPENDENCY.NODE_ENGINE_RANGE_UNSUPPORTED",
+        "DEPENDENCY.NODE_ENGINE_VALUE_INVALID",
+        "DEPENDENCY.NODE_MODULES_MISSING",
+        "DEPENDENCY.NODE_RUNTIME_UNAVAILABLE",
+        "DEPENDENCY.NODE_VERSION_UNVERIFIED",
+        "DEPENDENCY.NOT_NODE_PROJECT",
+        "DEPENDENCY.NPM_LOCK_DETAIL_SKIPPED",
+        "DEPENDENCY.NPM_LOCK_INVALID",
+        "DEPENDENCY.NPM_LOCK_REPARSE_REFUSED",
+        "DEPENDENCY.NPM_LOCK_ROOT_UNAVAILABLE",
+        "DEPENDENCY.NPM_LOCK_TOO_LARGE",
+        "DEPENDENCY.NPM_UNAVAILABLE",
+        "DEPENDENCY.NPM_VERSION_MISMATCH",
+        "DEPENDENCY.NPM_VERSION_UNVERIFIED",
+        "DEPENDENCY.OPTIONAL_DEPENDENCY_MISSING",
+        "DEPENDENCY.PACKAGE_JSON_INVALID",
+        "DEPENDENCY.PACKAGE_JSON_REPARSE_REFUSED",
+        "DEPENDENCY.PACKAGE_JSON_TOO_LARGE",
+        "DEPENDENCY.PACKAGE_MANAGER_UNRECOGNIZED",
+        "DEPENDENCY.PACKAGE_MANAGER_VERSION_NOT_PROBED",
+        "DEPENDENCY.REPARSE_METADATA_SKIPPED",
+        "DEPENDENCY.SPEC_VALUE_INVALID",
+        "DEPENDENCY.VERSION_RANGE_COMPARISON_SKIPPED",
+        "ENCODING.ACCESS_SKIPPED",
+        "ENCODING.BARE_CR_LINE_ENDINGS",
+        "ENCODING.CONSOLE_INPUT_NOT_UTF8",
+        "ENCODING.CONSOLE_OUTPUT_NOT_UTF8",
+        "ENCODING.MIXED_LINE_ENDINGS",
+        "ENCODING.NATIVE_PIPE_NOT_UTF8",
+        "ENCODING.NON_UTF8_TEXT",
+        "ENCODING.REPARSE_SKIPPED",
+        "ENCODING.SCAN_BYTE_LIMIT_REACHED",
+        "ENCODING.SCAN_DIRECTORY_LIMIT_REACHED",
+        "ENCODING.SCAN_ENTRY_LIMIT_REACHED",
+        "ENCODING.SCAN_FILE_LIMIT_REACHED",
+        "ENCODING.TEXT_FILE_TOO_LARGE",
+        "ENCODING.UNKNOWN_TEXT_BYTES",
+        "ENCODING.UTF8_BOM_PRESENT",
+        "HOST.DOCKER_MISSING",
+        "HOST.DOCKER_MULTIPLE",
+        "HOST.DOCKER_PROJECT_SHADOW",
+        "HOST.DOCKER_VERSION_FAILED",
+        "HOST.DOCKER_VERSION_UNAVAILABLE",
+        "HOST.GIT_MISSING",
+        "HOST.GIT_MULTIPLE",
+        "HOST.GIT_PROJECT_SHADOW",
+        "HOST.GIT_VERSION_FAILED",
+        "HOST.GIT_VERSION_UNAVAILABLE",
+        "HOST.JAVA_MISSING",
+        "HOST.JAVA_MULTIPLE",
+        "HOST.JAVA_PROJECT_SHADOW",
+        "HOST.JAVA_VERSION_FAILED",
+        "HOST.JAVA_VERSION_UNAVAILABLE",
+        "HOST.NODE_MISSING",
+        "HOST.NODE_MULTIPLE",
+        "HOST.NODE_PROJECT_SHADOW",
+        "HOST.NODE_VERSION_FAILED",
+        "HOST.NODE_VERSION_UNAVAILABLE",
+        "HOST.NPM_MISSING",
+        "HOST.NPM_MULTIPLE",
+        "HOST.NPM_PROJECT_SHADOW",
+        "HOST.NPM_VERSION_FAILED",
+        "HOST.NPM_VERSION_UNAVAILABLE",
+        "HOST.POWERSHELL_UNSUPPORTED",
+        "HOST.PYTHON_MISSING",
+        "HOST.PYTHON_MULTIPLE",
+        "HOST.PYTHON_PROJECT_SHADOW",
+        "HOST.PYTHON_VERSION_FAILED",
+        "HOST.PYTHON_VERSION_UNAVAILABLE",
+        "HOST.UNSUPPORTED_PLATFORM",
+        "HOST.WSL_MISSING",
+        "HOST.WSL_MULTIPLE",
+        "HOST.WSL_PROJECT_SHADOW",
+        "HOST.WSL_VERSION_FAILED",
+        "HOST.WSL_VERSION_UNAVAILABLE",
+        "SHELL.ACCESS_SKIPPED",
+        "SHELL.AST_NODE_LIMIT_REACHED",
+        "SHELL.COMMAND_STRING_EXECUTION",
+        "SHELL.DIRECTORY_LIMIT_REACHED",
+        "SHELL.DYNAMIC_NESTED_COMMAND",
+        "SHELL.ENTRY_LIMIT_REACHED",
+        "SHELL.FILE_LIMIT_REACHED",
+        "SHELL.FILE_TOO_LARGE",
+        "SHELL.INVOKE_EXPRESSION",
+        "SHELL.MANUAL_ARGUMENT_QUOTING",
+        "SHELL.NESTED_COMMAND_MISSING_PAYLOAD",
+        "SHELL.NESTED_COMMAND_STRING",
+        "SHELL.OPAQUE_ENCODED_COMMAND",
+        "SHELL.POWERSHELL_PARSE_ERROR",
+        "SHELL.REPARSE_SKIPPED",
+        "SHELL.START_PROCESS_ARGUMENTLIST",
+        "SHELL.STOP_PARSING_TOKEN",
+        "SHELL.TOTAL_BYTE_LIMIT_REACHED",
+        "SHELL.UNSUPPORTED_ENCODING_SKIPPED"
+      ]
+    },
+    "encodingIssueCode": {
+      "enum": [
+        "ENCODING.BARE_CR_LINE_ENDINGS",
+        "ENCODING.MIXED_LINE_ENDINGS",
+        "ENCODING.NON_UTF8_TEXT",
+        "ENCODING.TEXT_FILE_TOO_LARGE",
+        "ENCODING.UNKNOWN_TEXT_BYTES",
+        "ENCODING.UTF8_BOM_PRESENT"
+      ]
+    },
+    "shellIssueCode": {
+      "enum": [
+        "SHELL.AST_NODE_LIMIT_REACHED",
+        "SHELL.COMMAND_STRING_EXECUTION",
+        "SHELL.DYNAMIC_NESTED_COMMAND",
+        "SHELL.FILE_LIMIT_REACHED",
+        "SHELL.FILE_TOO_LARGE",
+        "SHELL.INVOKE_EXPRESSION",
+        "SHELL.MANUAL_ARGUMENT_QUOTING",
+        "SHELL.NESTED_COMMAND_MISSING_PAYLOAD",
+        "SHELL.NESTED_COMMAND_STRING",
+        "SHELL.OPAQUE_ENCODED_COMMAND",
+        "SHELL.POWERSHELL_PARSE_ERROR",
+        "SHELL.START_PROCESS_ARGUMENTLIST",
+        "SHELL.STOP_PARSING_TOKEN",
+        "SHELL.TOTAL_BYTE_LIMIT_REACHED",
+        "SHELL.UNSUPPORTED_ENCODING_SKIPPED"
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "nullableString": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "nullableInteger": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer"
+        }
+      ]
+    },
+    "nullableSha256": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/sha256"
+        }
+      ]
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pathKind",
+        "pathFingerprint",
+        "containsNonAscii",
+        "projectType"
+      ],
+      "properties": {
+        "pathKind": {
+          "const": "LOCAL_DIRECTORY"
+        },
+        "pathFingerprint": {
+          "$ref": "#/$defs/sha256"
+        },
+        "containsNonAscii": {
+          "type": "boolean"
+        },
+        "projectType": {
+          "enum": [
+            "NODE",
+            "UNKNOWN"
+          ]
+        }
+      }
+    },
+    "host": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform",
+        "osVersion",
+        "architecture",
+        "powershell",
+        "tools"
+      ],
+      "properties": {
+        "platform": {
+          "enum": [
+            "WINDOWS",
+            "OTHER"
+          ]
+        },
+        "osVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "architecture": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_]+$"
+        },
+        "powershell": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "edition",
+            "version",
+            "supported"
+          ],
+          "properties": {
+            "edition": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "supported": {
+              "type": "boolean"
+            }
+          }
+        },
+        "tools": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "items": {
+            "$ref": "#/$defs/tool"
+          },
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "name": {
+                    "const": "git"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "name": {
+                    "const": "node"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "name": {
+                    "const": "npm"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "name": {
+                    "const": "python"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "name": {
+                    "const": "java"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "name": {
+                    "const": "docker"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "name": {
+                    "const": "wsl"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          ]
+        }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "status",
+        "candidateCount",
+        "selectedPath",
+        "selectedPathHash",
+        "versionStatus",
+        "version",
+        "versionOutputHash",
+        "versionExitCode"
+      ],
+      "properties": {
+        "name": {
+          "enum": [
+            "git",
+            "node",
+            "npm",
+            "python",
+            "java",
+            "docker",
+            "wsl"
+          ]
+        },
+        "status": {
+          "enum": [
+            "FOUND",
+            "MISSING",
+            "PROJECT_SHADOWED"
+          ]
+        },
+        "candidateCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "selectedPath": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^(?:(?:<PROJECT>|%[A-Z0-9()]+%)[\\\\]\\.\\.\\.[\\\\][A-Za-z0-9_.-]+|<OTHER>[\\\\][A-Za-z0-9_.-]+)$",
+              "maxLength": 260
+            }
+          ]
+        },
+        "selectedPathHash": {
+          "$ref": "#/$defs/nullableSha256"
+        },
+        "versionStatus": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "SKIP"
+          ]
+        },
+        "version": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9][0-9A-Za-z.+_-]{0,79}$",
+              "maxLength": 80
+            }
+          ]
+        },
+        "versionOutputHash": {
+          "$ref": "#/$defs/nullableSha256"
+        },
+        "versionExitCode": {
+          "$ref": "#/$defs/nullableInteger"
+        }
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applicable",
+        "packageJsonStatus",
+        "declaredPackageManager",
+        "effectivePackageManager",
+        "packageManagerVersionComparison",
+        "detectedLockfiles",
+        "detectedManagers",
+        "lockfileStatus",
+        "lockfileRootSpecMismatchCount",
+        "nodeModules",
+        "nodeEngine"
+      ],
+      "properties": {
+        "applicable": {
+          "type": "boolean"
+        },
+        "packageJsonStatus": {
+          "enum": [
+            "NOT_FOUND",
+            "INVALID",
+            "VALID"
+          ]
+        },
+        "declaredPackageManager": {
+          "$ref": "#/$defs/packageManager"
+        },
+        "effectivePackageManager": {
+          "enum": [
+            "UNDETERMINED",
+            "npm",
+            "pnpm",
+            "yarn",
+            "bun"
+          ]
+        },
+        "packageManagerVersionComparison": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "SKIP"
+          ]
+        },
+        "detectedLockfiles": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "npm-shrinkwrap.json",
+              "package-lock.json",
+              "pnpm-lock.yaml",
+              "yarn.lock",
+              "bun.lock",
+              "bun.lockb"
+            ]
+          }
+        },
+        "detectedManagers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "npm",
+              "pnpm",
+              "yarn",
+              "bun"
+            ]
+          }
+        },
+        "lockfileStatus": {
+          "enum": [
+            "NOT_APPLICABLE",
+            "NOT_CHECKED",
+            "NOT_FOUND",
+            "PRESENT",
+            "PARTIAL",
+            "MISMATCH",
+            "VALID",
+            "INVALID"
+          ]
+        },
+        "lockfileRootSpecMismatchCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "nodeModules": {
+          "$ref": "#/$defs/nodeModules"
+        },
+        "nodeEngine": {
+          "$ref": "#/$defs/nodeEngine"
+        }
+      }
+    },
+    "packageManager": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "versionFingerprint"
+      ],
+      "properties": {
+        "name": {
+          "enum": [
+            "UNSPECIFIED",
+            "UNKNOWN",
+            "npm",
+            "pnpm",
+            "yarn",
+            "bun"
+          ]
+        },
+        "versionFingerprint": {
+          "$ref": "#/$defs/nullableSha256"
+        }
+      }
+    },
+    "nodeModules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "present",
+        "directDeclaredCount",
+        "metadataCheckedCount",
+        "missingCount",
+        "optionalMissingCount",
+        "invalidMetadataCount",
+        "confirmedVersionMismatchCount",
+        "rangeComparisonSkippedCount",
+        "reparsePointSkippedCount"
+      ],
+      "properties": {
+        "present": {
+          "type": "boolean"
+        },
+        "directDeclaredCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "metadataCheckedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missingCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "optionalMissingCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "invalidMetadataCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "confirmedVersionMismatchCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rangeComparisonSkippedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reparsePointSkippedCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "nodeEngine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "declared",
+        "rangeFingerprint",
+        "currentVersion",
+        "comparison"
+      ],
+      "properties": {
+        "declared": {
+          "type": "boolean"
+        },
+        "rangeFingerprint": {
+          "$ref": "#/$defs/nullableSha256"
+        },
+        "currentVersion": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$",
+              "maxLength": 80
+            }
+          ]
+        },
+        "comparison": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "SKIP"
+          ]
+        }
+      }
+    },
+    "fileAnalysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scanPolicy",
+        "status",
+        "diagnosticTextEnvironment",
+        "limits",
+        "directoryCount",
+        "filesystemEntryCount",
+        "excludedDirectoryCount",
+        "discoveredFileCount",
+        "ignoredFileCount",
+        "candidateFileCount",
+        "analyzedFileCount",
+        "skippedFileCount",
+        "sensitiveFileSkippedCount",
+        "oversizedFileSkippedCount",
+        "reparsePointSkippedCount",
+        "accessSkippedCount",
+        "totalBytes",
+        "nonAsciiPathCount",
+        "aggregateManifestHash",
+        "encodingCounts",
+        "lineEndingCounts",
+        "issueFileCount",
+        "issuesIncludedCount",
+        "issues"
+      ],
+      "properties": {
+        "scanPolicy": {
+          "const": "SAFE_TEXT_ALLOWLIST_V1"
+        },
+        "status": {
+          "enum": [
+            "COMPLETE",
+            "PARTIAL",
+            "STOPPED"
+          ]
+        },
+        "diagnosticTextEnvironment": {
+          "$ref": "#/$defs/diagnosticTextEnvironment"
+        },
+        "limits": {
+          "$ref": "#/$defs/fileAnalysisLimits"
+        },
+        "directoryCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "filesystemEntryCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50000
+        },
+        "excludedDirectoryCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "discoveredFileCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ignoredFileCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidateFileCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "analyzedFileCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "skippedFileCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sensitiveFileSkippedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "oversizedFileSkippedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reparsePointSkippedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "accessSkippedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 134217728
+        },
+        "nonAsciiPathCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "aggregateManifestHash": {
+          "$ref": "#/$defs/sha256"
+        },
+        "encodingCounts": {
+          "$ref": "#/$defs/encodingCounts"
+        },
+        "lineEndingCounts": {
+          "$ref": "#/$defs/lineEndingCounts"
+        },
+        "issueFileCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "issuesIncludedCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "issues": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/fileIssue"
+          }
+        }
+      }
+    },
+    "diagnosticTextEnvironment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "initialConsoleInputEncoding",
+        "initialConsoleOutputEncoding",
+        "initialNativeOutputEncoding",
+        "culture",
+        "uiCulture"
+      ],
+      "properties": {
+        "initialConsoleInputEncoding": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]{1,80}$"
+        },
+        "initialConsoleOutputEncoding": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]{1,80}$"
+        },
+        "initialNativeOutputEncoding": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]{1,80}$"
+        },
+        "culture": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]{1,80}$"
+        },
+        "uiCulture": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]{1,80}$"
+        }
+      }
+    },
+    "fileAnalysisLimits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxCandidateFiles",
+        "maxFileBytes",
+        "maxTotalBytes",
+        "maxDirectories",
+        "maxFilesystemEntries",
+        "maxIncludedIssues"
+      ],
+      "properties": {
+        "maxCandidateFiles": {
+          "const": 10000
+        },
+        "maxFileBytes": {
+          "const": 2097152
+        },
+        "maxTotalBytes": {
+          "const": 134217728
+        },
+        "maxDirectories": {
+          "const": 5000
+        },
+        "maxFilesystemEntries": {
+          "const": 50000
+        },
+        "maxIncludedIssues": {
+          "const": 200
+        }
+      }
+    },
+    "encodingCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ASCII",
+        "UTF8_NO_BOM",
+        "UTF8_BOM",
+        "UTF16LE_BOM",
+        "UTF16BE_BOM",
+        "UTF32LE_BOM",
+        "UTF32BE_BOM",
+        "UTF16LE_NO_BOM",
+        "UTF16BE_NO_BOM",
+        "GBK_COMPATIBLE",
+        "UNKNOWN_OR_BINARY"
+      ],
+      "properties": {
+        "ASCII": { "type": "integer", "minimum": 0 },
+        "UTF8_NO_BOM": { "type": "integer", "minimum": 0 },
+        "UTF8_BOM": { "type": "integer", "minimum": 0 },
+        "UTF16LE_BOM": { "type": "integer", "minimum": 0 },
+        "UTF16BE_BOM": { "type": "integer", "minimum": 0 },
+        "UTF32LE_BOM": { "type": "integer", "minimum": 0 },
+        "UTF32BE_BOM": { "type": "integer", "minimum": 0 },
+        "UTF16LE_NO_BOM": { "type": "integer", "minimum": 0 },
+        "UTF16BE_NO_BOM": { "type": "integer", "minimum": 0 },
+        "GBK_COMPATIBLE": { "type": "integer", "minimum": 0 },
+        "UNKNOWN_OR_BINARY": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "lineEndingCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "NONE",
+        "LF",
+        "CRLF",
+        "CR",
+        "MIXED"
+      ],
+      "properties": {
+        "NONE": { "type": "integer", "minimum": 0 },
+        "LF": { "type": "integer", "minimum": 0 },
+        "CRLF": { "type": "integer", "minimum": 0 },
+        "CR": { "type": "integer", "minimum": 0 },
+        "MIXED": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "fileIssue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fileRef",
+        "extension",
+        "byteCount",
+        "contentHash",
+        "encoding",
+        "lineEnding",
+        "severity",
+        "codes"
+      ],
+      "properties": {
+        "fileRef": {
+          "$ref": "#/$defs/sha256"
+        },
+        "extension": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_+-]{1,20}$"
+        },
+        "byteCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "contentHash": {
+          "$ref": "#/$defs/nullableSha256"
+        },
+        "encoding": {
+          "enum": [
+            "ASCII",
+            "UTF8_NO_BOM",
+            "UTF8_BOM",
+            "UTF16LE_BOM",
+            "UTF16BE_BOM",
+            "UTF32LE_BOM",
+            "UTF32BE_BOM",
+            "UTF16LE_NO_BOM",
+            "UTF16BE_NO_BOM",
+            "GBK_COMPATIBLE",
+            "UNKNOWN_OR_BINARY",
+            "NOT_ANALYZED"
+          ]
+        },
+        "lineEnding": {
+          "enum": [
+            "NONE",
+            "LF",
+            "CRLF",
+            "CR",
+            "MIXED",
+            "NOT_ANALYZED"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "ERROR",
+            "WARNING",
+            "INFO"
+          ]
+        },
+        "codes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/encodingIssueCode"
+          }
+        }
+      }
+    },
+    "shellAnalysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "analysisPolicy",
+        "coverage",
+        "status",
+        "limits",
+        "directoryCount",
+        "filesystemEntryCount",
+        "candidateFileCount",
+        "parseAttemptedFileCount",
+        "parsedFileCount",
+        "skippedFileCount",
+        "parseErrorFileCount",
+        "oversizedFileSkippedCount",
+        "unsupportedEncodingSkippedCount",
+        "reparsePointSkippedCount",
+        "accessSkippedCount",
+        "totalBytes",
+        "astNodeCount",
+        "aggregateAnalysisHash",
+        "quoteCounts",
+        "invocationCounts",
+        "issueFileCount",
+        "issueCount",
+        "issuesIncludedCount",
+        "issues"
+      ],
+      "properties": {
+        "analysisPolicy": {
+          "const": "POWERSHELL_AST_STATIC_V1"
+        },
+        "coverage": {
+          "const": "HIGH_CONFIDENCE_STATIC_ONLY"
+        },
+        "status": {
+          "enum": [
+            "COMPLETE",
+            "PARTIAL",
+            "STOPPED"
+          ]
+        },
+        "limits": {
+          "$ref": "#/$defs/shellAnalysisLimits"
+        },
+        "directoryCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "filesystemEntryCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50000
+        },
+        "candidateFileCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "parseAttemptedFileCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "parsedFileCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "skippedFileCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "parseErrorFileCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "oversizedFileSkippedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unsupportedEncodingSkippedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reparsePointSkippedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "accessSkippedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 33554432
+        },
+        "astNodeCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "aggregateAnalysisHash": {
+          "$ref": "#/$defs/sha256"
+        },
+        "quoteCounts": {
+          "$ref": "#/$defs/shellQuoteCounts"
+        },
+        "invocationCounts": {
+          "$ref": "#/$defs/shellInvocationCounts"
+        },
+        "issueFileCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "issueCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "issuesIncludedCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "issues": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/shellIssue"
+          }
+        }
+      }
+    },
+    "shellAnalysisLimits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxCandidateFiles",
+        "maxFileBytes",
+        "maxTotalBytes",
+        "maxAstNodes",
+        "maxIncludedIssues",
+        "maxDirectories",
+        "maxFilesystemEntries"
+      ],
+      "properties": {
+        "maxCandidateFiles": { "const": 2000 },
+        "maxFileBytes": { "const": 1048576 },
+        "maxTotalBytes": { "const": 33554432 },
+        "maxAstNodes": { "const": 250000 },
+        "maxIncludedIssues": { "const": 200 },
+        "maxDirectories": { "const": 5000 },
+        "maxFilesystemEntries": { "const": 50000 }
+      }
+    },
+    "shellQuoteCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bareWord",
+        "singleQuoted",
+        "doubleQuoted",
+        "singleQuotedHereString",
+        "doubleQuotedHereString"
+      ],
+      "properties": {
+        "bareWord": { "type": "integer", "minimum": 0 },
+        "singleQuoted": { "type": "integer", "minimum": 0 },
+        "doubleQuoted": { "type": "integer", "minimum": 0 },
+        "singleQuotedHereString": { "type": "integer", "minimum": 0 },
+        "doubleQuotedHereString": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "shellInvocationCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "callOperator",
+        "splattedArgument",
+        "dynamicCommandTarget",
+        "startProcess",
+        "nestedShell",
+        "invokeExpression",
+        "stopParsingToken"
+      ],
+      "properties": {
+        "callOperator": { "type": "integer", "minimum": 0 },
+        "splattedArgument": { "type": "integer", "minimum": 0 },
+        "dynamicCommandTarget": { "type": "integer", "minimum": 0 },
+        "startProcess": { "type": "integer", "minimum": 0 },
+        "nestedShell": { "type": "integer", "minimum": 0 },
+        "invokeExpression": { "type": "integer", "minimum": 0 },
+        "stopParsingToken": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "shellIssue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fileRef",
+        "extension",
+        "line",
+        "column",
+        "code",
+        "severity",
+        "extentFingerprint"
+      ],
+      "properties": {
+        "fileRef": {
+          "$ref": "#/$defs/sha256"
+        },
+        "extension": {
+          "enum": [
+            "PS1",
+            "PSM1",
+            "PSD1"
+          ]
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "code": {
+          "$ref": "#/$defs/shellIssueCode"
+        },
+        "severity": {
+          "enum": [
+            "ERROR",
+            "WARNING",
+            "INFO"
+          ]
+        },
+        "extentFingerprint": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "enum": [
+                  "SHELL.POWERSHELL_PARSE_ERROR",
+                  "SHELL.INVOKE_EXPRESSION",
+                  "SHELL.COMMAND_STRING_EXECUTION",
+                  "SHELL.DYNAMIC_NESTED_COMMAND",
+                  "SHELL.OPAQUE_ENCODED_COMMAND",
+                  "SHELL.NESTED_COMMAND_MISSING_PAYLOAD",
+                  "SHELL.FILE_LIMIT_REACHED",
+                  "SHELL.TOTAL_BYTE_LIMIT_REACHED",
+                  "SHELL.AST_NODE_LIMIT_REACHED",
+                  "SHELL.DIRECTORY_LIMIT_REACHED",
+                  "SHELL.ENTRY_LIMIT_REACHED"
+                ]
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "severity": {
+                "const": "ERROR"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "enum": [
+                  "SHELL.START_PROCESS_ARGUMENTLIST",
+                  "SHELL.NESTED_COMMAND_STRING",
+                  "SHELL.MANUAL_ARGUMENT_QUOTING",
+                  "SHELL.STOP_PARSING_TOKEN",
+                  "SHELL.FILE_TOO_LARGE",
+                  "SHELL.UNSUPPORTED_ENCODING_SKIPPED"
+                ]
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "severity": {
+                "const": "WARNING"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "category",
+        "severity",
+        "title",
+        "explanation",
+        "safeAction",
+        "evidence"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/diagnosticCode"
+        },
+        "category": {
+          "enum": [
+            "HOST_ENV",
+            "DEPENDENCY",
+            "ENCODING",
+            "SHELL_SEMANTICS"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "ERROR",
+            "WARNING",
+            "INFO"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "safeAction": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "pattern": "^HOST\\."
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "category": {
+                "const": "HOST_ENV"
+              }
+            }
+          },
+          "else": {
+            "if": {
+              "properties": {
+                "code": {
+                  "pattern": "^DEPENDENCY\\."
+                }
+              },
+              "required": [
+                "code"
+              ]
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "DEPENDENCY"
+                }
+              }
+            },
+            "else": {
+              "if": {
+                "properties": {
+                  "code": {
+                    "pattern": "^ENCODING\\."
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "category": {
+                    "const": "ENCODING"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "category": {
+                    "const": "SHELL_SEMANTICS"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "errorCount",
+        "warningCount",
+        "infoCount",
+        "overallDisposition"
+      ],
+      "properties": {
+        "errorCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warningCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "infoCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "overallDisposition": {
+          "enum": [
+            "CONTINUE",
+            "HOLD"
+          ]
+        }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "isolationMode",
+        "versionProcessEnvironment",
+        "networkOperationRequested",
+        "dependencyInstallRequested",
+        "projectCodeExecutionRequested",
+        "sensitiveFileReadRequested",
+        "projectFileWriteRequested",
+        "fileContentEmitted"
+      ],
+      "properties": {
+        "isolationMode": {
+          "const": "TRUSTED_LOCAL_NO_OS_SANDBOX"
+        },
+        "versionProcessEnvironment": {
+          "const": "ALLOWLISTED_NONSECRET"
+        },
+        "networkOperationRequested": {
+          "const": false
+        },
+        "dependencyInstallRequested": {
+          "const": false
+        },
+        "projectCodeExecutionRequested": {
+          "const": false
+        },
+        "sensitiveFileReadRequested": {
+          "const": false
+        },
+        "projectFileWriteRequested": {
+          "const": false
+        },
+        "fileContentEmitted": {
+          "const": false
+        }
+      }
+    }
+  }
+}

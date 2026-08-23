@@ -1,0 +1,4984 @@
+{
+  "schemaVersion": "1.0.0",
+  "registryVersion": "V1.9-B1-C0a",
+  "executionAvailability": "NOT_IMPLEMENTED",
+  "supportedProtocolVersions": {
+    "preflightVersion": "V1.8-B1-R0",
+    "diagnosticVersion": "V1.7-B1-D3"
+  },
+  "declaredCounts": {
+    "preflightReasonCodes": 92,
+    "diagnosticCodes": 108,
+    "preflightInvocationErrors": 11,
+    "diagnosticInvocationErrors": 7,
+    "totalCodeEntries": 218,
+    "actionIds": 30
+  },
+  "hostCodeExpansion": {
+    "tools": [
+      "DOCKER",
+      "GIT",
+      "JAVA",
+      "NODE",
+      "NPM",
+      "PYTHON",
+      "WSL"
+    ],
+    "suffixes": [
+      "MISSING",
+      "MULTIPLE",
+      "PROJECT_SHADOW",
+      "VERSION_FAILED",
+      "VERSION_UNAVAILABLE"
+    ]
+  },
+  "stateEnums": {
+    "preflightReadiness": [
+      "ACTIONS_REQUIRED",
+      "BLOCKED",
+      "DECISIONS_REQUIRED",
+      "READY"
+    ],
+    "preflightDisposition": [
+      "CONTINUE",
+      "HOLD"
+    ],
+    "preflightCheckStatus": [
+      "ACTION_REQUIRED",
+      "BLOCKED",
+      "DECISION_REQUIRED",
+      "GUIDANCE",
+      "NOT_APPLICABLE",
+      "PASS"
+    ],
+    "diagnosticResultCode": [
+      "ISSUES_FOUND",
+      "PASS",
+      "WARNINGS"
+    ],
+    "diagnosticDisposition": [
+      "CONTINUE",
+      "HOLD"
+    ],
+    "diagnosticSeverity": [
+      "ERROR",
+      "INFO",
+      "WARNING"
+    ]
+  },
+  "codeEntries": [
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "DEPENDENCY_RANGE_UNVERIFIED",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_BASELINE_MISMATCH",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_CHARSET_MISMATCH",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_CHARSET_MISSING",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_CHARSET_READY",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_FILE_NOT_READY",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_FINAL_NEWLINE_MISMATCH",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_FINAL_NEWLINE_MISSING",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_FINAL_NEWLINE_READY",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_INVALID_TEXT",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_INVALID_UTF8",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_LINE_ENDING_MISMATCH",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_LINE_ENDING_MISSING",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_LINE_ENDING_READY",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_MISSING",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_NOT_FILE",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_OVERSIZED",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_REPARSE",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_ROOT_MISMATCH",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_ROOT_MISSING",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_ROOT_READY",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_UNREADABLE",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_UNSAFE",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_UTF8_BOUNDED",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_BASELINE_MISMATCH",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_EOL_MISMATCH",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_EOL_MISSING",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_EOL_READY",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_FILE_NOT_READY",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_INVALID_TEXT",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_INVALID_UTF8",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_MISSING",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_NOT_FILE",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_OVERSIZED",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_REPARSE",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_UNREADABLE",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_UNSAFE",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_UTF8_BOUNDED",
+      "categories": [
+        "CONFIG"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GIT_MISSING",
+      "categories": [
+        "HOST"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GIT_MULTIPLE_CANDIDATES",
+      "categories": [
+        "HOST"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GIT_PROJECT_SHADOWED",
+      "categories": [
+        "HOST"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GIT_READY",
+      "categories": [
+        "HOST"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GIT_VERSION_UNVERIFIED",
+      "categories": [
+        "HOST"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LINE_ENDING_POLICY_SPECIFIED",
+      "categories": [
+        "INPUT"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LINE_ENDING_POLICY_UNSPECIFIED",
+      "categories": [
+        "CONFIG",
+        "INPUT"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LOCKFILE_INVALID",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LOCKFILE_MANAGER_CONFLICT",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LOCKFILE_MISSING",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LOCKFILE_NOT_REQUIRED_NO_DEPENDENCIES",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LOCKFILE_PACKAGE_MISMATCH",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LOCKFILE_ROOT_UNVERIFIED",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "MULTIPLE_NPM_LOCKFILES",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_ENGINE_MISMATCH",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_ENGINE_NOT_DECLARED",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_ENGINE_READY",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_ENGINE_UNVERIFIED",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_MISSING",
+      "categories": [
+        "HOST"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_MODULES_INVALID",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_MODULES_MISSING",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_MODULES_NOT_REQUIRED_NO_DEPENDENCIES",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_MODULES_READY",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_MODULES_REPARSE_UNVERIFIED",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_MULTIPLE_CANDIDATES",
+      "categories": [
+        "HOST"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_PROFILE_NOT_SELECTED",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_PROJECT_SHADOWED",
+      "categories": [
+        "HOST"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_READY",
+      "categories": [
+        "HOST"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_VERSION_UNVERIFIED",
+      "categories": [
+        "HOST"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NPM_LOCKFILE_READY",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NPM_MISSING",
+      "categories": [
+        "HOST"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NPM_MULTIPLE_CANDIDATES",
+      "categories": [
+        "HOST"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NPM_PACKAGE_MANAGER_READY",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NPM_PROJECT_SHADOWED",
+      "categories": [
+        "HOST"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NPM_READY",
+      "categories": [
+        "HOST"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NPM_VERSION_UNVERIFIED",
+      "categories": [
+        "HOST"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_JSON_INVALID",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_JSON_MISSING",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_JSON_NOT_READY",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_JSON_READY",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_MANAGER_INVALID",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_MANAGER_MISMATCH",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_MANAGER_NOT_NPM",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_MANAGER_UNSPECIFIED",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "POWERSHELL_7_READY",
+      "categories": [
+        "HOST"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "POWERSHELL_7_REQUIRED",
+      "categories": [
+        "HOST"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "POWERSHELL_PROFILE_NOT_SELECTED",
+      "categories": [
+        "SHELL"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "POWERSHELL_SAFE_ARGV_POLICY",
+      "categories": [
+        "SHELL"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PROJECT_TYPE_SPECIFIED",
+      "categories": [
+        "INPUT"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PROJECT_TYPE_UNSPECIFIED",
+      "categories": [
+        "INPUT"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "TARGET_PLATFORM_SPECIFIED",
+      "categories": [
+        "INPUT"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "TARGET_PLATFORM_UNSPECIFIED",
+      "categories": [
+        "INPUT"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "WINDOWS_HOST_READY",
+      "categories": [
+        "HOST"
+      ],
+      "treatmentRequirement": "NONE"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "WINDOWS_HOST_REQUIRED",
+      "categories": [
+        "HOST"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.DECLARATION_SHAPE_INVALID",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.DECLARED_MANAGER_MISMATCH",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.DIRECT_DEPENDENCY_LIMIT_EXCEEDED",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.DIRECT_DEPENDENCY_MISSING",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.ENGINES_SHAPE_INVALID",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.INSTALLED_METADATA_INVALID",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.INSTALLED_VERSION_MISMATCH",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.LOCKFILE_CONTENT_NOT_PROBED",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.LOCKFILE_MISSING",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.LOCKFILE_SPEC_MISMATCH",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.MULTIPLE_NPM_LOCKFILES",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.MULTIPLE_PACKAGE_MANAGERS",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NODE_ENGINE_MISMATCH",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NODE_ENGINE_RANGE_REDACTED",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NODE_ENGINE_RANGE_UNSUPPORTED",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NODE_ENGINE_VALUE_INVALID",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NODE_MODULES_MISSING",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NODE_RUNTIME_UNAVAILABLE",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NODE_VERSION_UNVERIFIED",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NOT_NODE_PROJECT",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NPM_LOCK_DETAIL_SKIPPED",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NPM_LOCK_INVALID",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NPM_LOCK_REPARSE_REFUSED",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NPM_LOCK_ROOT_UNAVAILABLE",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NPM_LOCK_TOO_LARGE",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NPM_UNAVAILABLE",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NPM_VERSION_MISMATCH",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NPM_VERSION_UNVERIFIED",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.OPTIONAL_DEPENDENCY_MISSING",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.PACKAGE_JSON_INVALID",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.PACKAGE_JSON_REPARSE_REFUSED",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.PACKAGE_JSON_TOO_LARGE",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.PACKAGE_MANAGER_UNRECOGNIZED",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.PACKAGE_MANAGER_VERSION_NOT_PROBED",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.REPARSE_METADATA_SKIPPED",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.SPEC_VALUE_INVALID",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.VERSION_RANGE_COMPARISON_SKIPPED",
+      "categories": [
+        "DEPENDENCY"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.ACCESS_SKIPPED",
+      "categories": [
+        "ENCODING"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.BARE_CR_LINE_ENDINGS",
+      "categories": [
+        "ENCODING"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.CONSOLE_INPUT_NOT_UTF8",
+      "categories": [
+        "ENCODING"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.CONSOLE_OUTPUT_NOT_UTF8",
+      "categories": [
+        "ENCODING"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.MIXED_LINE_ENDINGS",
+      "categories": [
+        "ENCODING"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.NATIVE_PIPE_NOT_UTF8",
+      "categories": [
+        "ENCODING"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.NON_UTF8_TEXT",
+      "categories": [
+        "ENCODING"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.REPARSE_SKIPPED",
+      "categories": [
+        "ENCODING"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.SCAN_BYTE_LIMIT_REACHED",
+      "categories": [
+        "ENCODING"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.SCAN_DIRECTORY_LIMIT_REACHED",
+      "categories": [
+        "ENCODING"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.SCAN_ENTRY_LIMIT_REACHED",
+      "categories": [
+        "ENCODING"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.SCAN_FILE_LIMIT_REACHED",
+      "categories": [
+        "ENCODING"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.TEXT_FILE_TOO_LARGE",
+      "categories": [
+        "ENCODING"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.UNKNOWN_TEXT_BYTES",
+      "categories": [
+        "ENCODING"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.UTF8_BOM_PRESENT",
+      "categories": [
+        "ENCODING"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.DOCKER_MISSING",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.DOCKER_MULTIPLE",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.DOCKER_PROJECT_SHADOW",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.DOCKER_VERSION_FAILED",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.DOCKER_VERSION_UNAVAILABLE",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.GIT_MISSING",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.GIT_MULTIPLE",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.GIT_PROJECT_SHADOW",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.GIT_VERSION_FAILED",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.GIT_VERSION_UNAVAILABLE",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.JAVA_MISSING",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.JAVA_MULTIPLE",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.JAVA_PROJECT_SHADOW",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.JAVA_VERSION_FAILED",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.JAVA_VERSION_UNAVAILABLE",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.NODE_MISSING",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.NODE_MULTIPLE",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.NODE_PROJECT_SHADOW",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.NODE_VERSION_FAILED",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.NODE_VERSION_UNAVAILABLE",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.NPM_MISSING",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.NPM_MULTIPLE",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.NPM_PROJECT_SHADOW",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.NPM_VERSION_FAILED",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.NPM_VERSION_UNAVAILABLE",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.POWERSHELL_UNSUPPORTED",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.PYTHON_MISSING",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.PYTHON_MULTIPLE",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.PYTHON_PROJECT_SHADOW",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.PYTHON_VERSION_FAILED",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.PYTHON_VERSION_UNAVAILABLE",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.UNSUPPORTED_PLATFORM",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.WSL_MISSING",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.WSL_MULTIPLE",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.WSL_PROJECT_SHADOW",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.WSL_VERSION_FAILED",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.WSL_VERSION_UNAVAILABLE",
+      "categories": [
+        "HOST_ENV"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.ACCESS_SKIPPED",
+      "categories": [
+        "SHELL_SEMANTICS"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.AST_NODE_LIMIT_REACHED",
+      "categories": [
+        "SHELL_SEMANTICS"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.COMMAND_STRING_EXECUTION",
+      "categories": [
+        "SHELL_SEMANTICS"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.DIRECTORY_LIMIT_REACHED",
+      "categories": [
+        "SHELL_SEMANTICS"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.DYNAMIC_NESTED_COMMAND",
+      "categories": [
+        "SHELL_SEMANTICS"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.ENTRY_LIMIT_REACHED",
+      "categories": [
+        "SHELL_SEMANTICS"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.FILE_LIMIT_REACHED",
+      "categories": [
+        "SHELL_SEMANTICS"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.FILE_TOO_LARGE",
+      "categories": [
+        "SHELL_SEMANTICS"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.INVOKE_EXPRESSION",
+      "categories": [
+        "SHELL_SEMANTICS"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.MANUAL_ARGUMENT_QUOTING",
+      "categories": [
+        "SHELL_SEMANTICS"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.NESTED_COMMAND_MISSING_PAYLOAD",
+      "categories": [
+        "SHELL_SEMANTICS"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.NESTED_COMMAND_STRING",
+      "categories": [
+        "SHELL_SEMANTICS"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.OPAQUE_ENCODED_COMMAND",
+      "categories": [
+        "SHELL_SEMANTICS"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.POWERSHELL_PARSE_ERROR",
+      "categories": [
+        "SHELL_SEMANTICS"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.REPARSE_SKIPPED",
+      "categories": [
+        "SHELL_SEMANTICS"
+      ],
+      "treatmentRequirement": "OPTIONAL"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.START_PROCESS_ARGUMENTLIST",
+      "categories": [
+        "SHELL_SEMANTICS"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.STOP_PARSING_TOKEN",
+      "categories": [
+        "SHELL_SEMANTICS"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.TOTAL_BYTE_LIMIT_REACHED",
+      "categories": [
+        "SHELL_SEMANTICS"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.UNSUPPORTED_ENCODING_SKIPPED",
+      "categories": [
+        "SHELL_SEMANTICS"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PREFLIGHT_FORMAT_UNSUPPORTED",
+      "categories": [
+        "INVOCATION"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PREFLIGHT_INTERNAL_ERROR",
+      "categories": [
+        "INVOCATION"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PREFLIGHT_LINE_ENDING_POLICY_UNSUPPORTED",
+      "categories": [
+        "INVOCATION"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PREFLIGHT_PROJECT_TYPE_UNSUPPORTED",
+      "categories": [
+        "INVOCATION"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PREFLIGHT_REPORT_TOO_LARGE",
+      "categories": [
+        "INVOCATION"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PREFLIGHT_TARGET_PLATFORM_UNSUPPORTED",
+      "categories": [
+        "INVOCATION"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PROJECT_PATH_NOT_DIRECTORY",
+      "categories": [
+        "INVOCATION"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PROJECT_PATH_NOT_FILESYSTEM",
+      "categories": [
+        "INVOCATION"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PROJECT_PATH_REMOTE_UNSUPPORTED",
+      "categories": [
+        "INVOCATION"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PROJECT_PATH_REPARSE_REFUSED",
+      "categories": [
+        "INVOCATION"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PROJECT_PATH_UNAVAILABLE",
+      "categories": [
+        "INVOCATION"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_INVOCATION_ERROR",
+      "code": "DIAGNOSTIC_FORMAT_UNSUPPORTED",
+      "categories": [
+        "INVOCATION"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_INVOCATION_ERROR",
+      "code": "DIAGNOSTIC_INTERNAL_ERROR",
+      "categories": [
+        "INVOCATION"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_INVOCATION_ERROR",
+      "code": "PROJECT_PATH_NOT_DIRECTORY",
+      "categories": [
+        "INVOCATION"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_INVOCATION_ERROR",
+      "code": "PROJECT_PATH_NOT_FILESYSTEM",
+      "categories": [
+        "INVOCATION"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_INVOCATION_ERROR",
+      "code": "PROJECT_PATH_REMOTE_UNSUPPORTED",
+      "categories": [
+        "INVOCATION"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_INVOCATION_ERROR",
+      "code": "PROJECT_PATH_REPARSE_REFUSED",
+      "categories": [
+        "INVOCATION"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    },
+    {
+      "sourceSurface": "DIAGNOSTIC_INVOCATION_ERROR",
+      "code": "PROJECT_PATH_UNAVAILABLE",
+      "categories": [
+        "INVOCATION"
+      ],
+      "treatmentRequirement": "REQUIRED"
+    }
+  ],
+  "actionEntries": [
+    {
+      "actionId": "ALIGN_NODE_VERSION"
+    },
+    {
+      "actionId": "CREATE_EDITORCONFIG"
+    },
+    {
+      "actionId": "CREATE_GITATTRIBUTES"
+    },
+    {
+      "actionId": "CREATE_PACKAGE_JSON"
+    },
+    {
+      "actionId": "DECIDE_LINE_ENDING_POLICY"
+    },
+    {
+      "actionId": "DECIDE_PROJECT_TYPE"
+    },
+    {
+      "actionId": "DECIDE_TARGET_PLATFORM"
+    },
+    {
+      "actionId": "DECLARE_NODE_ENGINE"
+    },
+    {
+      "actionId": "DECLARE_NPM_PACKAGE_MANAGER"
+    },
+    {
+      "actionId": "GENERATE_NPM_LOCKFILE"
+    },
+    {
+      "actionId": "INSTALL_NPM_DEPENDENCIES"
+    },
+    {
+      "actionId": "INSTALL_OR_REPAIR_GIT"
+    },
+    {
+      "actionId": "INSTALL_OR_REPAIR_NODE"
+    },
+    {
+      "actionId": "INSTALL_OR_REPAIR_NPM"
+    },
+    {
+      "actionId": "REPAIR_NODE_MODULES"
+    },
+    {
+      "actionId": "REPAIR_NPM_LOCKFILE"
+    },
+    {
+      "actionId": "REPAIR_PACKAGE_JSON"
+    },
+    {
+      "actionId": "RESOLVE_LOCKFILE_CONFLICT"
+    },
+    {
+      "actionId": "REVIEW_DEPENDENCY_VERSION_RANGES"
+    },
+    {
+      "actionId": "REVIEW_EDITORCONFIG"
+    },
+    {
+      "actionId": "REVIEW_GITATTRIBUTES"
+    },
+    {
+      "actionId": "SELECT_SUPPORTED_NODE_PROFILE"
+    },
+    {
+      "actionId": "UPDATE_EDITORCONFIG"
+    },
+    {
+      "actionId": "UPDATE_GITATTRIBUTES"
+    },
+    {
+      "actionId": "USE_POWERSHELL_7"
+    },
+    {
+      "actionId": "USE_POWERSHELL_SAFE_ARGV"
+    },
+    {
+      "actionId": "USE_WINDOWS_HOST"
+    },
+    {
+      "actionId": "VERIFY_GIT_COMMAND_RESOLUTION"
+    },
+    {
+      "actionId": "VERIFY_NODE_COMMAND_RESOLUTION"
+    },
+    {
+      "actionId": "VERIFY_NPM_COMMAND_RESOLUTION"
+    }
+  ],
+  "emissionContexts": [
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.DECLARATION_SHAPE_INVALID",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.DECLARED_MANAGER_MISMATCH",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.DIRECT_DEPENDENCY_LIMIT_EXCEEDED",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.DIRECT_DEPENDENCY_MISSING",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.ENGINES_SHAPE_INVALID",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.INSTALLED_METADATA_INVALID",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.INSTALLED_VERSION_MISMATCH",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.LOCKFILE_CONTENT_NOT_PROBED",
+      "category": "DEPENDENCY",
+      "severity": "INFO",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.LOCKFILE_MISSING",
+      "category": "DEPENDENCY",
+      "severity": "WARNING",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.LOCKFILE_SPEC_MISMATCH",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.MULTIPLE_NPM_LOCKFILES",
+      "category": "DEPENDENCY",
+      "severity": "WARNING",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.MULTIPLE_PACKAGE_MANAGERS",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NODE_ENGINE_MISMATCH",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NODE_ENGINE_RANGE_REDACTED",
+      "category": "DEPENDENCY",
+      "severity": "WARNING",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NODE_ENGINE_RANGE_UNSUPPORTED",
+      "category": "DEPENDENCY",
+      "severity": "INFO",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NODE_ENGINE_VALUE_INVALID",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NODE_MODULES_MISSING",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NODE_RUNTIME_UNAVAILABLE",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NODE_VERSION_UNVERIFIED",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NOT_NODE_PROJECT",
+      "category": "DEPENDENCY",
+      "severity": "INFO",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NPM_LOCK_DETAIL_SKIPPED",
+      "category": "DEPENDENCY",
+      "severity": "INFO",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NPM_LOCK_INVALID",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NPM_LOCK_REPARSE_REFUSED",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NPM_LOCK_ROOT_UNAVAILABLE",
+      "category": "DEPENDENCY",
+      "severity": "INFO",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NPM_LOCK_TOO_LARGE",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NPM_UNAVAILABLE",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NPM_VERSION_MISMATCH",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.NPM_VERSION_UNVERIFIED",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.OPTIONAL_DEPENDENCY_MISSING",
+      "category": "DEPENDENCY",
+      "severity": "INFO",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.PACKAGE_JSON_INVALID",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.PACKAGE_JSON_REPARSE_REFUSED",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.PACKAGE_JSON_TOO_LARGE",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.PACKAGE_MANAGER_UNRECOGNIZED",
+      "category": "DEPENDENCY",
+      "severity": "WARNING",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.PACKAGE_MANAGER_VERSION_NOT_PROBED",
+      "category": "DEPENDENCY",
+      "severity": "INFO",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.REPARSE_METADATA_SKIPPED",
+      "category": "DEPENDENCY",
+      "severity": "INFO",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.SPEC_VALUE_INVALID",
+      "category": "DEPENDENCY",
+      "severity": "ERROR",
+      "issueKind": "DEPENDENCY_METADATA",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "DEPENDENCY.VERSION_RANGE_COMPARISON_SKIPPED",
+      "category": "DEPENDENCY",
+      "severity": "INFO",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.ACCESS_SKIPPED",
+      "category": "ENCODING",
+      "severity": "WARNING",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.BARE_CR_LINE_ENDINGS",
+      "category": "ENCODING",
+      "severity": "WARNING",
+      "issueKind": "ENCODING_ANALYSIS",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "FILE_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.CONSOLE_INPUT_NOT_UTF8",
+      "category": "ENCODING",
+      "severity": "WARNING",
+      "issueKind": "ENCODING_ANALYSIS",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.CONSOLE_OUTPUT_NOT_UTF8",
+      "category": "ENCODING",
+      "severity": "WARNING",
+      "issueKind": "ENCODING_ANALYSIS",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.MIXED_LINE_ENDINGS",
+      "category": "ENCODING",
+      "severity": "WARNING",
+      "issueKind": "ENCODING_ANALYSIS",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "FILE_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.NATIVE_PIPE_NOT_UTF8",
+      "category": "ENCODING",
+      "severity": "WARNING",
+      "issueKind": "ENCODING_ANALYSIS",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.NON_UTF8_TEXT",
+      "category": "ENCODING",
+      "severity": "ERROR",
+      "issueKind": "ENCODING_ANALYSIS",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "FILE_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.REPARSE_SKIPPED",
+      "category": "ENCODING",
+      "severity": "INFO",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.SCAN_BYTE_LIMIT_REACHED",
+      "category": "ENCODING",
+      "severity": "ERROR",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.SCAN_DIRECTORY_LIMIT_REACHED",
+      "category": "ENCODING",
+      "severity": "ERROR",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.SCAN_ENTRY_LIMIT_REACHED",
+      "category": "ENCODING",
+      "severity": "ERROR",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.SCAN_FILE_LIMIT_REACHED",
+      "category": "ENCODING",
+      "severity": "ERROR",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.TEXT_FILE_TOO_LARGE",
+      "category": "ENCODING",
+      "severity": "WARNING",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "FILE_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.UNKNOWN_TEXT_BYTES",
+      "category": "ENCODING",
+      "severity": "ERROR",
+      "issueKind": "ENCODING_ANALYSIS",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "FILE_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "ENCODING.UTF8_BOM_PRESENT",
+      "category": "ENCODING",
+      "severity": "INFO",
+      "issueKind": "ENCODING_ANALYSIS",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "FILE_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.DOCKER_MISSING",
+      "category": "HOST_ENV",
+      "severity": "INFO",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.DOCKER_MULTIPLE",
+      "category": "HOST_ENV",
+      "severity": "WARNING",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.DOCKER_PROJECT_SHADOW",
+      "category": "HOST_ENV",
+      "severity": "ERROR",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.DOCKER_VERSION_FAILED",
+      "category": "HOST_ENV",
+      "severity": "WARNING",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.DOCKER_VERSION_UNAVAILABLE",
+      "category": "HOST_ENV",
+      "severity": "INFO",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.GIT_MISSING",
+      "category": "HOST_ENV",
+      "severity": "WARNING",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.GIT_MULTIPLE",
+      "category": "HOST_ENV",
+      "severity": "WARNING",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.GIT_PROJECT_SHADOW",
+      "category": "HOST_ENV",
+      "severity": "ERROR",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.GIT_VERSION_FAILED",
+      "category": "HOST_ENV",
+      "severity": "WARNING",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.GIT_VERSION_UNAVAILABLE",
+      "category": "HOST_ENV",
+      "severity": "WARNING",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.JAVA_MISSING",
+      "category": "HOST_ENV",
+      "severity": "INFO",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.JAVA_MULTIPLE",
+      "category": "HOST_ENV",
+      "severity": "WARNING",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.JAVA_PROJECT_SHADOW",
+      "category": "HOST_ENV",
+      "severity": "ERROR",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.JAVA_VERSION_FAILED",
+      "category": "HOST_ENV",
+      "severity": "WARNING",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.JAVA_VERSION_UNAVAILABLE",
+      "category": "HOST_ENV",
+      "severity": "INFO",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.NODE_MISSING",
+      "category": "HOST_ENV",
+      "severity": "WARNING",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.NODE_MULTIPLE",
+      "category": "HOST_ENV",
+      "severity": "WARNING",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.NODE_PROJECT_SHADOW",
+      "category": "HOST_ENV",
+      "severity": "ERROR",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.NODE_VERSION_FAILED",
+      "category": "HOST_ENV",
+      "severity": "WARNING",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.NODE_VERSION_UNAVAILABLE",
+      "category": "HOST_ENV",
+      "severity": "WARNING",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.NPM_MISSING",
+      "category": "HOST_ENV",
+      "severity": "WARNING",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.NPM_MULTIPLE",
+      "category": "HOST_ENV",
+      "severity": "WARNING",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.NPM_PROJECT_SHADOW",
+      "category": "HOST_ENV",
+      "severity": "ERROR",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.NPM_VERSION_FAILED",
+      "category": "HOST_ENV",
+      "severity": "WARNING",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.NPM_VERSION_UNAVAILABLE",
+      "category": "HOST_ENV",
+      "severity": "WARNING",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.POWERSHELL_UNSUPPORTED",
+      "category": "HOST_ENV",
+      "severity": "ERROR",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.PYTHON_MISSING",
+      "category": "HOST_ENV",
+      "severity": "INFO",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.PYTHON_MULTIPLE",
+      "category": "HOST_ENV",
+      "severity": "WARNING",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.PYTHON_PROJECT_SHADOW",
+      "category": "HOST_ENV",
+      "severity": "ERROR",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.PYTHON_VERSION_FAILED",
+      "category": "HOST_ENV",
+      "severity": "WARNING",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.PYTHON_VERSION_UNAVAILABLE",
+      "category": "HOST_ENV",
+      "severity": "INFO",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.UNSUPPORTED_PLATFORM",
+      "category": "HOST_ENV",
+      "severity": "ERROR",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.WSL_MISSING",
+      "category": "HOST_ENV",
+      "severity": "INFO",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.WSL_MULTIPLE",
+      "category": "HOST_ENV",
+      "severity": "WARNING",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.WSL_PROJECT_SHADOW",
+      "category": "HOST_ENV",
+      "severity": "ERROR",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.WSL_VERSION_FAILED",
+      "category": "HOST_ENV",
+      "severity": "WARNING",
+      "issueKind": "HOST_ENVIRONMENT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "HOST.WSL_VERSION_UNAVAILABLE",
+      "category": "HOST_ENV",
+      "severity": "INFO",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.ACCESS_SKIPPED",
+      "category": "SHELL_SEMANTICS",
+      "severity": "WARNING",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.AST_NODE_LIMIT_REACHED",
+      "category": "SHELL_SEMANTICS",
+      "severity": "ERROR",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "SHELL_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.COMMAND_STRING_EXECUTION",
+      "category": "SHELL_SEMANTICS",
+      "severity": "ERROR",
+      "issueKind": "SHELL_AST",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "SHELL_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.DIRECTORY_LIMIT_REACHED",
+      "category": "SHELL_SEMANTICS",
+      "severity": "ERROR",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.DYNAMIC_NESTED_COMMAND",
+      "category": "SHELL_SEMANTICS",
+      "severity": "ERROR",
+      "issueKind": "SHELL_AST",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "SHELL_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.ENTRY_LIMIT_REACHED",
+      "category": "SHELL_SEMANTICS",
+      "severity": "ERROR",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.FILE_LIMIT_REACHED",
+      "category": "SHELL_SEMANTICS",
+      "severity": "ERROR",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "SHELL_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.FILE_TOO_LARGE",
+      "category": "SHELL_SEMANTICS",
+      "severity": "WARNING",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "SHELL_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.INVOKE_EXPRESSION",
+      "category": "SHELL_SEMANTICS",
+      "severity": "ERROR",
+      "issueKind": "SHELL_AST",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "SHELL_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.MANUAL_ARGUMENT_QUOTING",
+      "category": "SHELL_SEMANTICS",
+      "severity": "WARNING",
+      "issueKind": "SHELL_AST",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "SHELL_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.NESTED_COMMAND_MISSING_PAYLOAD",
+      "category": "SHELL_SEMANTICS",
+      "severity": "ERROR",
+      "issueKind": "SHELL_AST",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "SHELL_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.NESTED_COMMAND_STRING",
+      "category": "SHELL_SEMANTICS",
+      "severity": "WARNING",
+      "issueKind": "SHELL_AST",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "SHELL_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.OPAQUE_ENCODED_COMMAND",
+      "category": "SHELL_SEMANTICS",
+      "severity": "ERROR",
+      "issueKind": "SHELL_AST",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "SHELL_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.POWERSHELL_PARSE_ERROR",
+      "category": "SHELL_SEMANTICS",
+      "severity": "ERROR",
+      "issueKind": "SHELL_AST",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "SHELL_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.REPARSE_SKIPPED",
+      "category": "SHELL_SEMANTICS",
+      "severity": "INFO",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.START_PROCESS_ARGUMENTLIST",
+      "category": "SHELL_SEMANTICS",
+      "severity": "WARNING",
+      "issueKind": "SHELL_AST",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "SHELL_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.STOP_PARSING_TOKEN",
+      "category": "SHELL_SEMANTICS",
+      "severity": "WARNING",
+      "issueKind": "SHELL_AST",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "SHELL_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.TOTAL_BYTE_LIMIT_REACHED",
+      "category": "SHELL_SEMANTICS",
+      "severity": "ERROR",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "SHELL_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "DIAGNOSTIC",
+      "sourceSurface": "DIAGNOSTIC_CODE",
+      "code": "SHELL.UNSUPPORTED_ENCODING_SKIPPED",
+      "category": "SHELL_SEMANTICS",
+      "severity": "WARNING",
+      "issueKind": "COVERAGE_LIMIT",
+      "allowedReportLocations": [
+        "FINDINGS",
+        "SHELL_ANALYSIS_ISSUE"
+      ]
+    },
+    {
+      "kind": "INVOCATION_ERROR",
+      "sourceSurface": "DIAGNOSTIC_INVOCATION_ERROR",
+      "code": "DIAGNOSTIC_FORMAT_UNSUPPORTED"
+    },
+    {
+      "kind": "INVOCATION_ERROR",
+      "sourceSurface": "DIAGNOSTIC_INVOCATION_ERROR",
+      "code": "DIAGNOSTIC_INTERNAL_ERROR"
+    },
+    {
+      "kind": "INVOCATION_ERROR",
+      "sourceSurface": "DIAGNOSTIC_INVOCATION_ERROR",
+      "code": "PROJECT_PATH_NOT_DIRECTORY"
+    },
+    {
+      "kind": "INVOCATION_ERROR",
+      "sourceSurface": "DIAGNOSTIC_INVOCATION_ERROR",
+      "code": "PROJECT_PATH_NOT_FILESYSTEM"
+    },
+    {
+      "kind": "INVOCATION_ERROR",
+      "sourceSurface": "DIAGNOSTIC_INVOCATION_ERROR",
+      "code": "PROJECT_PATH_REMOTE_UNSUPPORTED"
+    },
+    {
+      "kind": "INVOCATION_ERROR",
+      "sourceSurface": "DIAGNOSTIC_INVOCATION_ERROR",
+      "code": "PROJECT_PATH_REPARSE_REFUSED"
+    },
+    {
+      "kind": "INVOCATION_ERROR",
+      "sourceSurface": "DIAGNOSTIC_INVOCATION_ERROR",
+      "code": "PROJECT_PATH_UNAVAILABLE"
+    },
+    {
+      "kind": "INVOCATION_ERROR",
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PREFLIGHT_FORMAT_UNSUPPORTED"
+    },
+    {
+      "kind": "INVOCATION_ERROR",
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PREFLIGHT_INTERNAL_ERROR"
+    },
+    {
+      "kind": "INVOCATION_ERROR",
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PREFLIGHT_LINE_ENDING_POLICY_UNSUPPORTED"
+    },
+    {
+      "kind": "INVOCATION_ERROR",
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PREFLIGHT_PROJECT_TYPE_UNSUPPORTED"
+    },
+    {
+      "kind": "INVOCATION_ERROR",
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PREFLIGHT_REPORT_TOO_LARGE"
+    },
+    {
+      "kind": "INVOCATION_ERROR",
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PREFLIGHT_TARGET_PLATFORM_UNSUPPORTED"
+    },
+    {
+      "kind": "INVOCATION_ERROR",
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PROJECT_PATH_NOT_DIRECTORY"
+    },
+    {
+      "kind": "INVOCATION_ERROR",
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PROJECT_PATH_NOT_FILESYSTEM"
+    },
+    {
+      "kind": "INVOCATION_ERROR",
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PROJECT_PATH_REMOTE_UNSUPPORTED"
+    },
+    {
+      "kind": "INVOCATION_ERROR",
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PROJECT_PATH_REPARSE_REFUSED"
+    },
+    {
+      "kind": "INVOCATION_ERROR",
+      "sourceSurface": "PREFLIGHT_INVOCATION_ERROR",
+      "code": "PROJECT_PATH_UNAVAILABLE"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "DEPENDENCY_RANGE_UNVERIFIED",
+      "actionId": "REVIEW_DEPENDENCY_VERSION_RANGES",
+      "category": "DEPENDENCY",
+      "requirement": "REQUIRED",
+      "artifact": "NODE_DEPENDENCIES"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_BASELINE_MISMATCH",
+      "actionId": "UPDATE_EDITORCONFIG",
+      "category": "CONFIG",
+      "requirement": "REQUIRED",
+      "artifact": ".editorconfig"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_MISSING",
+      "actionId": "CREATE_EDITORCONFIG",
+      "category": "CONFIG",
+      "requirement": "REQUIRED",
+      "artifact": ".editorconfig"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_UNSAFE",
+      "actionId": "REVIEW_EDITORCONFIG",
+      "category": "CONFIG",
+      "requirement": "REQUIRED",
+      "artifact": ".editorconfig"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GIT_MISSING",
+      "actionId": "INSTALL_OR_REPAIR_GIT",
+      "category": "HOST",
+      "requirement": "REQUIRED",
+      "artifact": "HOST_GIT"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GIT_MULTIPLE_CANDIDATES",
+      "actionId": "VERIFY_GIT_COMMAND_RESOLUTION",
+      "category": "HOST",
+      "requirement": "REQUIRED",
+      "artifact": "HOST_GIT"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GIT_PROJECT_SHADOWED",
+      "actionId": "VERIFY_GIT_COMMAND_RESOLUTION",
+      "category": "HOST",
+      "requirement": "REQUIRED",
+      "artifact": "HOST_GIT"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GIT_VERSION_UNVERIFIED",
+      "actionId": "VERIFY_GIT_COMMAND_RESOLUTION",
+      "category": "HOST",
+      "requirement": "REQUIRED",
+      "artifact": "HOST_GIT"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_BASELINE_MISMATCH",
+      "actionId": "UPDATE_GITATTRIBUTES",
+      "category": "CONFIG",
+      "requirement": "REQUIRED",
+      "artifact": ".gitattributes"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_MISSING",
+      "actionId": "CREATE_GITATTRIBUTES",
+      "category": "CONFIG",
+      "requirement": "REQUIRED",
+      "artifact": ".gitattributes"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_UNSAFE",
+      "actionId": "REVIEW_GITATTRIBUTES",
+      "category": "CONFIG",
+      "requirement": "REQUIRED",
+      "artifact": ".gitattributes"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LINE_ENDING_POLICY_UNSPECIFIED",
+      "actionId": "DECIDE_LINE_ENDING_POLICY",
+      "category": "INPUT",
+      "requirement": "REQUIRED",
+      "artifact": "NONE"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LOCKFILE_INVALID",
+      "actionId": "REPAIR_NPM_LOCKFILE",
+      "category": "DEPENDENCY",
+      "requirement": "REQUIRED",
+      "artifact": "package-lock.json"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LOCKFILE_MANAGER_CONFLICT",
+      "actionId": "RESOLVE_LOCKFILE_CONFLICT",
+      "category": "DEPENDENCY",
+      "requirement": "REQUIRED",
+      "artifact": "NODE_DEPENDENCIES"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LOCKFILE_MISSING",
+      "actionId": "GENERATE_NPM_LOCKFILE",
+      "category": "DEPENDENCY",
+      "requirement": "REQUIRED",
+      "artifact": "package-lock.json"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LOCKFILE_PACKAGE_MISMATCH",
+      "actionId": "REPAIR_NPM_LOCKFILE",
+      "category": "DEPENDENCY",
+      "requirement": "REQUIRED",
+      "artifact": "package-lock.json"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LOCKFILE_ROOT_UNVERIFIED",
+      "actionId": "REPAIR_NPM_LOCKFILE",
+      "category": "DEPENDENCY",
+      "requirement": "REQUIRED",
+      "artifact": "package-lock.json"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "MULTIPLE_NPM_LOCKFILES",
+      "actionId": "RESOLVE_LOCKFILE_CONFLICT",
+      "category": "DEPENDENCY",
+      "requirement": "REQUIRED",
+      "artifact": "NODE_DEPENDENCIES"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_ENGINE_MISMATCH",
+      "actionId": "ALIGN_NODE_VERSION",
+      "category": "DEPENDENCY",
+      "requirement": "REQUIRED",
+      "artifact": "HOST_NODE"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_ENGINE_NOT_DECLARED",
+      "actionId": "DECLARE_NODE_ENGINE",
+      "category": "DEPENDENCY",
+      "requirement": "GUIDANCE",
+      "artifact": "package.json"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_ENGINE_UNVERIFIED",
+      "actionId": "ALIGN_NODE_VERSION",
+      "category": "DEPENDENCY",
+      "requirement": "REQUIRED",
+      "artifact": "HOST_NODE"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_MISSING",
+      "actionId": "INSTALL_OR_REPAIR_NODE",
+      "category": "HOST",
+      "requirement": "REQUIRED",
+      "artifact": "HOST_NODE"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_MODULES_INVALID",
+      "actionId": "REPAIR_NODE_MODULES",
+      "category": "DEPENDENCY",
+      "requirement": "REQUIRED",
+      "artifact": "node_modules"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_MODULES_MISSING",
+      "actionId": "INSTALL_NPM_DEPENDENCIES",
+      "category": "DEPENDENCY",
+      "requirement": "REQUIRED",
+      "artifact": "node_modules"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_MODULES_REPARSE_UNVERIFIED",
+      "actionId": "REVIEW_DEPENDENCY_VERSION_RANGES",
+      "category": "DEPENDENCY",
+      "requirement": "REQUIRED",
+      "artifact": "node_modules"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_MULTIPLE_CANDIDATES",
+      "actionId": "VERIFY_NODE_COMMAND_RESOLUTION",
+      "category": "HOST",
+      "requirement": "REQUIRED",
+      "artifact": "HOST_NODE"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_PROJECT_SHADOWED",
+      "actionId": "VERIFY_NODE_COMMAND_RESOLUTION",
+      "category": "HOST",
+      "requirement": "REQUIRED",
+      "artifact": "HOST_NODE"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_VERSION_UNVERIFIED",
+      "actionId": "VERIFY_NODE_COMMAND_RESOLUTION",
+      "category": "HOST",
+      "requirement": "REQUIRED",
+      "artifact": "HOST_NODE"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NPM_MISSING",
+      "actionId": "INSTALL_OR_REPAIR_NPM",
+      "category": "HOST",
+      "requirement": "REQUIRED",
+      "artifact": "HOST_NPM"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NPM_MULTIPLE_CANDIDATES",
+      "actionId": "VERIFY_NPM_COMMAND_RESOLUTION",
+      "category": "HOST",
+      "requirement": "REQUIRED",
+      "artifact": "HOST_NPM"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NPM_PROJECT_SHADOWED",
+      "actionId": "VERIFY_NPM_COMMAND_RESOLUTION",
+      "category": "HOST",
+      "requirement": "REQUIRED",
+      "artifact": "HOST_NPM"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NPM_VERSION_UNVERIFIED",
+      "actionId": "VERIFY_NPM_COMMAND_RESOLUTION",
+      "category": "HOST",
+      "requirement": "REQUIRED",
+      "artifact": "HOST_NPM"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_JSON_INVALID",
+      "actionId": "REPAIR_PACKAGE_JSON",
+      "category": "DEPENDENCY",
+      "requirement": "REQUIRED",
+      "artifact": "package.json"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_JSON_MISSING",
+      "actionId": "CREATE_PACKAGE_JSON",
+      "category": "DEPENDENCY",
+      "requirement": "REQUIRED",
+      "artifact": "package.json"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_MANAGER_INVALID",
+      "actionId": "DECLARE_NPM_PACKAGE_MANAGER",
+      "category": "DEPENDENCY",
+      "requirement": "REQUIRED",
+      "artifact": "package.json"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_MANAGER_MISMATCH",
+      "actionId": "DECLARE_NPM_PACKAGE_MANAGER",
+      "category": "DEPENDENCY",
+      "requirement": "REQUIRED",
+      "artifact": "package.json"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_MANAGER_NOT_NPM",
+      "actionId": "SELECT_SUPPORTED_NODE_PROFILE",
+      "category": "DEPENDENCY",
+      "requirement": "REQUIRED",
+      "artifact": "package.json"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_MANAGER_UNSPECIFIED",
+      "actionId": "DECLARE_NPM_PACKAGE_MANAGER",
+      "category": "DEPENDENCY",
+      "requirement": "REQUIRED",
+      "artifact": "package.json"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "POWERSHELL_7_REQUIRED",
+      "actionId": "USE_POWERSHELL_7",
+      "category": "HOST",
+      "requirement": "REQUIRED",
+      "artifact": "HOST_POWERSHELL"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "POWERSHELL_SAFE_ARGV_POLICY",
+      "actionId": "USE_POWERSHELL_SAFE_ARGV",
+      "category": "SHELL",
+      "requirement": "GUIDANCE",
+      "artifact": "POWERSHELL_SCRIPTS"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PROJECT_TYPE_UNSPECIFIED",
+      "actionId": "DECIDE_PROJECT_TYPE",
+      "category": "INPUT",
+      "requirement": "REQUIRED",
+      "artifact": "NONE"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "TARGET_PLATFORM_UNSPECIFIED",
+      "actionId": "DECIDE_TARGET_PLATFORM",
+      "category": "INPUT",
+      "requirement": "REQUIRED",
+      "artifact": "NONE"
+    },
+    {
+      "kind": "PREFLIGHT_ACTION",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "WINDOWS_HOST_REQUIRED",
+      "actionId": "USE_WINDOWS_HOST",
+      "category": "HOST",
+      "requirement": "REQUIRED",
+      "artifact": "HOST_WINDOWS"
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "DEPENDENCY_RANGE_UNVERIFIED",
+      "checkId": "DEPENDENCY.INSTALLED_TREE",
+      "category": "DEPENDENCY",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "REVIEW_DEPENDENCY_VERSION_RANGES",
+          "actionReasonCode": "DEPENDENCY_RANGE_UNVERIFIED",
+          "category": "DEPENDENCY",
+          "requirement": "REQUIRED",
+          "artifact": "NODE_DEPENDENCIES"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_CHARSET_MISMATCH",
+      "checkId": "CONFIG.EDITORCONFIG_CHARSET",
+      "category": "CONFIG",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "UPDATE_EDITORCONFIG",
+          "actionReasonCode": "EDITORCONFIG_BASELINE_MISMATCH",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".editorconfig"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_CHARSET_MISSING",
+      "checkId": "CONFIG.EDITORCONFIG_CHARSET",
+      "category": "CONFIG",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "UPDATE_EDITORCONFIG",
+          "actionReasonCode": "EDITORCONFIG_BASELINE_MISMATCH",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".editorconfig"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_CHARSET_READY",
+      "checkId": "CONFIG.EDITORCONFIG_CHARSET",
+      "category": "CONFIG",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_FILE_NOT_READY",
+      "checkId": "CONFIG.EDITORCONFIG_CHARSET",
+      "category": "CONFIG",
+      "reportStatus": "NOT_APPLICABLE",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_FILE_NOT_READY",
+      "checkId": "CONFIG.EDITORCONFIG_FINAL_NEWLINE",
+      "category": "CONFIG",
+      "reportStatus": "NOT_APPLICABLE",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_FILE_NOT_READY",
+      "checkId": "CONFIG.EDITORCONFIG_LINE_ENDING",
+      "category": "CONFIG",
+      "reportStatus": "NOT_APPLICABLE",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_FILE_NOT_READY",
+      "checkId": "CONFIG.EDITORCONFIG_ROOT",
+      "category": "CONFIG",
+      "reportStatus": "NOT_APPLICABLE",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_FINAL_NEWLINE_MISMATCH",
+      "checkId": "CONFIG.EDITORCONFIG_FINAL_NEWLINE",
+      "category": "CONFIG",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "UPDATE_EDITORCONFIG",
+          "actionReasonCode": "EDITORCONFIG_BASELINE_MISMATCH",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".editorconfig"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_FINAL_NEWLINE_MISSING",
+      "checkId": "CONFIG.EDITORCONFIG_FINAL_NEWLINE",
+      "category": "CONFIG",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "UPDATE_EDITORCONFIG",
+          "actionReasonCode": "EDITORCONFIG_BASELINE_MISMATCH",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".editorconfig"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_FINAL_NEWLINE_READY",
+      "checkId": "CONFIG.EDITORCONFIG_FINAL_NEWLINE",
+      "category": "CONFIG",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_INVALID_TEXT",
+      "checkId": "CONFIG.EDITORCONFIG_FILE",
+      "category": "CONFIG",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "REVIEW_EDITORCONFIG",
+          "actionReasonCode": "EDITORCONFIG_UNSAFE",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".editorconfig"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_INVALID_UTF8",
+      "checkId": "CONFIG.EDITORCONFIG_FILE",
+      "category": "CONFIG",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "REVIEW_EDITORCONFIG",
+          "actionReasonCode": "EDITORCONFIG_UNSAFE",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".editorconfig"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_LINE_ENDING_MISMATCH",
+      "checkId": "CONFIG.EDITORCONFIG_LINE_ENDING",
+      "category": "CONFIG",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "UPDATE_EDITORCONFIG",
+          "actionReasonCode": "EDITORCONFIG_BASELINE_MISMATCH",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".editorconfig"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_LINE_ENDING_MISSING",
+      "checkId": "CONFIG.EDITORCONFIG_LINE_ENDING",
+      "category": "CONFIG",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "UPDATE_EDITORCONFIG",
+          "actionReasonCode": "EDITORCONFIG_BASELINE_MISMATCH",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".editorconfig"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_LINE_ENDING_READY",
+      "checkId": "CONFIG.EDITORCONFIG_LINE_ENDING",
+      "category": "CONFIG",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_MISSING",
+      "checkId": "CONFIG.EDITORCONFIG_FILE",
+      "category": "CONFIG",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "CREATE_EDITORCONFIG",
+          "actionReasonCode": "EDITORCONFIG_MISSING",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".editorconfig"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_NOT_FILE",
+      "checkId": "CONFIG.EDITORCONFIG_FILE",
+      "category": "CONFIG",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "REVIEW_EDITORCONFIG",
+          "actionReasonCode": "EDITORCONFIG_UNSAFE",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".editorconfig"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_OVERSIZED",
+      "checkId": "CONFIG.EDITORCONFIG_FILE",
+      "category": "CONFIG",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "REVIEW_EDITORCONFIG",
+          "actionReasonCode": "EDITORCONFIG_UNSAFE",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".editorconfig"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_REPARSE",
+      "checkId": "CONFIG.EDITORCONFIG_FILE",
+      "category": "CONFIG",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "REVIEW_EDITORCONFIG",
+          "actionReasonCode": "EDITORCONFIG_UNSAFE",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".editorconfig"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_ROOT_MISMATCH",
+      "checkId": "CONFIG.EDITORCONFIG_ROOT",
+      "category": "CONFIG",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "UPDATE_EDITORCONFIG",
+          "actionReasonCode": "EDITORCONFIG_BASELINE_MISMATCH",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".editorconfig"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_ROOT_MISSING",
+      "checkId": "CONFIG.EDITORCONFIG_ROOT",
+      "category": "CONFIG",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "UPDATE_EDITORCONFIG",
+          "actionReasonCode": "EDITORCONFIG_BASELINE_MISMATCH",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".editorconfig"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_ROOT_READY",
+      "checkId": "CONFIG.EDITORCONFIG_ROOT",
+      "category": "CONFIG",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_UNREADABLE",
+      "checkId": "CONFIG.EDITORCONFIG_FILE",
+      "category": "CONFIG",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "REVIEW_EDITORCONFIG",
+          "actionReasonCode": "EDITORCONFIG_UNSAFE",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".editorconfig"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "EDITORCONFIG_UTF8_BOUNDED",
+      "checkId": "CONFIG.EDITORCONFIG_FILE",
+      "category": "CONFIG",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GIT_MISSING",
+      "checkId": "HOST.GIT",
+      "category": "HOST",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "INSTALL_OR_REPAIR_GIT",
+          "actionReasonCode": "GIT_MISSING",
+          "category": "HOST",
+          "requirement": "REQUIRED",
+          "artifact": "HOST_GIT"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GIT_MULTIPLE_CANDIDATES",
+      "checkId": "HOST.GIT",
+      "category": "HOST",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "VERIFY_GIT_COMMAND_RESOLUTION",
+          "actionReasonCode": "GIT_MULTIPLE_CANDIDATES",
+          "category": "HOST",
+          "requirement": "REQUIRED",
+          "artifact": "HOST_GIT"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GIT_PROJECT_SHADOWED",
+      "checkId": "HOST.GIT",
+      "category": "HOST",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "VERIFY_GIT_COMMAND_RESOLUTION",
+          "actionReasonCode": "GIT_PROJECT_SHADOWED",
+          "category": "HOST",
+          "requirement": "REQUIRED",
+          "artifact": "HOST_GIT"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GIT_READY",
+      "checkId": "HOST.GIT",
+      "category": "HOST",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GIT_VERSION_UNVERIFIED",
+      "checkId": "HOST.GIT",
+      "category": "HOST",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "VERIFY_GIT_COMMAND_RESOLUTION",
+          "actionReasonCode": "GIT_VERSION_UNVERIFIED",
+          "category": "HOST",
+          "requirement": "REQUIRED",
+          "artifact": "HOST_GIT"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_EOL_MISMATCH",
+      "checkId": "CONFIG.GITATTRIBUTES_EOL",
+      "category": "CONFIG",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "UPDATE_GITATTRIBUTES",
+          "actionReasonCode": "GITATTRIBUTES_BASELINE_MISMATCH",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".gitattributes"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_EOL_MISSING",
+      "checkId": "CONFIG.GITATTRIBUTES_EOL",
+      "category": "CONFIG",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "UPDATE_GITATTRIBUTES",
+          "actionReasonCode": "GITATTRIBUTES_BASELINE_MISMATCH",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".gitattributes"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_EOL_READY",
+      "checkId": "CONFIG.GITATTRIBUTES_EOL",
+      "category": "CONFIG",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_FILE_NOT_READY",
+      "checkId": "CONFIG.GITATTRIBUTES_EOL",
+      "category": "CONFIG",
+      "reportStatus": "NOT_APPLICABLE",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_INVALID_TEXT",
+      "checkId": "CONFIG.GITATTRIBUTES_FILE",
+      "category": "CONFIG",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "REVIEW_GITATTRIBUTES",
+          "actionReasonCode": "GITATTRIBUTES_UNSAFE",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".gitattributes"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_INVALID_UTF8",
+      "checkId": "CONFIG.GITATTRIBUTES_FILE",
+      "category": "CONFIG",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "REVIEW_GITATTRIBUTES",
+          "actionReasonCode": "GITATTRIBUTES_UNSAFE",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".gitattributes"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_MISSING",
+      "checkId": "CONFIG.GITATTRIBUTES_FILE",
+      "category": "CONFIG",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "CREATE_GITATTRIBUTES",
+          "actionReasonCode": "GITATTRIBUTES_MISSING",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".gitattributes"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_NOT_FILE",
+      "checkId": "CONFIG.GITATTRIBUTES_FILE",
+      "category": "CONFIG",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "REVIEW_GITATTRIBUTES",
+          "actionReasonCode": "GITATTRIBUTES_UNSAFE",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".gitattributes"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_OVERSIZED",
+      "checkId": "CONFIG.GITATTRIBUTES_FILE",
+      "category": "CONFIG",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "REVIEW_GITATTRIBUTES",
+          "actionReasonCode": "GITATTRIBUTES_UNSAFE",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".gitattributes"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_REPARSE",
+      "checkId": "CONFIG.GITATTRIBUTES_FILE",
+      "category": "CONFIG",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "REVIEW_GITATTRIBUTES",
+          "actionReasonCode": "GITATTRIBUTES_UNSAFE",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".gitattributes"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_UNREADABLE",
+      "checkId": "CONFIG.GITATTRIBUTES_FILE",
+      "category": "CONFIG",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "REVIEW_GITATTRIBUTES",
+          "actionReasonCode": "GITATTRIBUTES_UNSAFE",
+          "category": "CONFIG",
+          "requirement": "REQUIRED",
+          "artifact": ".gitattributes"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "GITATTRIBUTES_UTF8_BOUNDED",
+      "checkId": "CONFIG.GITATTRIBUTES_FILE",
+      "category": "CONFIG",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LINE_ENDING_POLICY_SPECIFIED",
+      "checkId": "INPUT.LINE_ENDING_POLICY",
+      "category": "INPUT",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LINE_ENDING_POLICY_UNSPECIFIED",
+      "checkId": "CONFIG.EDITORCONFIG_LINE_ENDING",
+      "category": "CONFIG",
+      "reportStatus": "NOT_APPLICABLE",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LINE_ENDING_POLICY_UNSPECIFIED",
+      "checkId": "CONFIG.GITATTRIBUTES_EOL",
+      "category": "CONFIG",
+      "reportStatus": "NOT_APPLICABLE",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LINE_ENDING_POLICY_UNSPECIFIED",
+      "checkId": "INPUT.LINE_ENDING_POLICY",
+      "category": "INPUT",
+      "reportStatus": "DECISION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "DECIDE_LINE_ENDING_POLICY",
+          "actionReasonCode": "LINE_ENDING_POLICY_UNSPECIFIED",
+          "category": "INPUT",
+          "requirement": "REQUIRED",
+          "artifact": "NONE"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LOCKFILE_INVALID",
+      "checkId": "DEPENDENCY.LOCKFILE",
+      "category": "DEPENDENCY",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "REPAIR_NPM_LOCKFILE",
+          "actionReasonCode": "LOCKFILE_INVALID",
+          "category": "DEPENDENCY",
+          "requirement": "REQUIRED",
+          "artifact": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LOCKFILE_MANAGER_CONFLICT",
+      "checkId": "DEPENDENCY.LOCKFILE",
+      "category": "DEPENDENCY",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "RESOLVE_LOCKFILE_CONFLICT",
+          "actionReasonCode": "LOCKFILE_MANAGER_CONFLICT",
+          "category": "DEPENDENCY",
+          "requirement": "REQUIRED",
+          "artifact": "NODE_DEPENDENCIES"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LOCKFILE_MISSING",
+      "checkId": "DEPENDENCY.LOCKFILE",
+      "category": "DEPENDENCY",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "GENERATE_NPM_LOCKFILE",
+          "actionReasonCode": "LOCKFILE_MISSING",
+          "category": "DEPENDENCY",
+          "requirement": "REQUIRED",
+          "artifact": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LOCKFILE_NOT_REQUIRED_NO_DEPENDENCIES",
+      "checkId": "DEPENDENCY.LOCKFILE",
+      "category": "DEPENDENCY",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LOCKFILE_PACKAGE_MISMATCH",
+      "checkId": "DEPENDENCY.LOCKFILE",
+      "category": "DEPENDENCY",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "REPAIR_NPM_LOCKFILE",
+          "actionReasonCode": "LOCKFILE_PACKAGE_MISMATCH",
+          "category": "DEPENDENCY",
+          "requirement": "REQUIRED",
+          "artifact": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "LOCKFILE_ROOT_UNVERIFIED",
+      "checkId": "DEPENDENCY.LOCKFILE",
+      "category": "DEPENDENCY",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "REPAIR_NPM_LOCKFILE",
+          "actionReasonCode": "LOCKFILE_ROOT_UNVERIFIED",
+          "category": "DEPENDENCY",
+          "requirement": "REQUIRED",
+          "artifact": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "MULTIPLE_NPM_LOCKFILES",
+      "checkId": "DEPENDENCY.LOCKFILE",
+      "category": "DEPENDENCY",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "RESOLVE_LOCKFILE_CONFLICT",
+          "actionReasonCode": "MULTIPLE_NPM_LOCKFILES",
+          "category": "DEPENDENCY",
+          "requirement": "REQUIRED",
+          "artifact": "NODE_DEPENDENCIES"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_ENGINE_MISMATCH",
+      "checkId": "DEPENDENCY.NODE_ENGINE",
+      "category": "DEPENDENCY",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "ALIGN_NODE_VERSION",
+          "actionReasonCode": "NODE_ENGINE_MISMATCH",
+          "category": "DEPENDENCY",
+          "requirement": "REQUIRED",
+          "artifact": "HOST_NODE"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_ENGINE_NOT_DECLARED",
+      "checkId": "DEPENDENCY.NODE_ENGINE",
+      "category": "DEPENDENCY",
+      "reportStatus": "PASS",
+      "linkedActions": [
+        {
+          "actionId": "DECLARE_NODE_ENGINE",
+          "actionReasonCode": "NODE_ENGINE_NOT_DECLARED",
+          "category": "DEPENDENCY",
+          "requirement": "GUIDANCE",
+          "artifact": "package.json"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_ENGINE_READY",
+      "checkId": "DEPENDENCY.NODE_ENGINE",
+      "category": "DEPENDENCY",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_ENGINE_UNVERIFIED",
+      "checkId": "DEPENDENCY.NODE_ENGINE",
+      "category": "DEPENDENCY",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "ALIGN_NODE_VERSION",
+          "actionReasonCode": "NODE_ENGINE_UNVERIFIED",
+          "category": "DEPENDENCY",
+          "requirement": "REQUIRED",
+          "artifact": "HOST_NODE"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_MISSING",
+      "checkId": "HOST.NODE",
+      "category": "HOST",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "INSTALL_OR_REPAIR_NODE",
+          "actionReasonCode": "NODE_MISSING",
+          "category": "HOST",
+          "requirement": "REQUIRED",
+          "artifact": "HOST_NODE"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_MODULES_INVALID",
+      "checkId": "DEPENDENCY.INSTALLED_TREE",
+      "category": "DEPENDENCY",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "REPAIR_NODE_MODULES",
+          "actionReasonCode": "NODE_MODULES_INVALID",
+          "category": "DEPENDENCY",
+          "requirement": "REQUIRED",
+          "artifact": "node_modules"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_MODULES_MISSING",
+      "checkId": "DEPENDENCY.INSTALLED_TREE",
+      "category": "DEPENDENCY",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "INSTALL_NPM_DEPENDENCIES",
+          "actionReasonCode": "NODE_MODULES_MISSING",
+          "category": "DEPENDENCY",
+          "requirement": "REQUIRED",
+          "artifact": "node_modules"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_MODULES_NOT_REQUIRED_NO_DEPENDENCIES",
+      "checkId": "DEPENDENCY.INSTALLED_TREE",
+      "category": "DEPENDENCY",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_MODULES_READY",
+      "checkId": "DEPENDENCY.INSTALLED_TREE",
+      "category": "DEPENDENCY",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_MODULES_REPARSE_UNVERIFIED",
+      "checkId": "DEPENDENCY.INSTALLED_TREE",
+      "category": "DEPENDENCY",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "REVIEW_DEPENDENCY_VERSION_RANGES",
+          "actionReasonCode": "NODE_MODULES_REPARSE_UNVERIFIED",
+          "category": "DEPENDENCY",
+          "requirement": "REQUIRED",
+          "artifact": "node_modules"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_MULTIPLE_CANDIDATES",
+      "checkId": "HOST.NODE",
+      "category": "HOST",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "VERIFY_NODE_COMMAND_RESOLUTION",
+          "actionReasonCode": "NODE_MULTIPLE_CANDIDATES",
+          "category": "HOST",
+          "requirement": "REQUIRED",
+          "artifact": "HOST_NODE"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_PROFILE_NOT_SELECTED",
+      "checkId": "DEPENDENCY.INSTALLED_TREE",
+      "category": "DEPENDENCY",
+      "reportStatus": "NOT_APPLICABLE",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_PROFILE_NOT_SELECTED",
+      "checkId": "DEPENDENCY.LOCKFILE",
+      "category": "DEPENDENCY",
+      "reportStatus": "NOT_APPLICABLE",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_PROFILE_NOT_SELECTED",
+      "checkId": "DEPENDENCY.NODE_ENGINE",
+      "category": "DEPENDENCY",
+      "reportStatus": "NOT_APPLICABLE",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_PROFILE_NOT_SELECTED",
+      "checkId": "DEPENDENCY.PACKAGE_JSON",
+      "category": "DEPENDENCY",
+      "reportStatus": "NOT_APPLICABLE",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_PROFILE_NOT_SELECTED",
+      "checkId": "DEPENDENCY.PACKAGE_MANAGER",
+      "category": "DEPENDENCY",
+      "reportStatus": "NOT_APPLICABLE",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_PROJECT_SHADOWED",
+      "checkId": "HOST.NODE",
+      "category": "HOST",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "VERIFY_NODE_COMMAND_RESOLUTION",
+          "actionReasonCode": "NODE_PROJECT_SHADOWED",
+          "category": "HOST",
+          "requirement": "REQUIRED",
+          "artifact": "HOST_NODE"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_READY",
+      "checkId": "HOST.NODE",
+      "category": "HOST",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NODE_VERSION_UNVERIFIED",
+      "checkId": "HOST.NODE",
+      "category": "HOST",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "VERIFY_NODE_COMMAND_RESOLUTION",
+          "actionReasonCode": "NODE_VERSION_UNVERIFIED",
+          "category": "HOST",
+          "requirement": "REQUIRED",
+          "artifact": "HOST_NODE"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NPM_LOCKFILE_READY",
+      "checkId": "DEPENDENCY.LOCKFILE",
+      "category": "DEPENDENCY",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NPM_MISSING",
+      "checkId": "HOST.NPM",
+      "category": "HOST",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "INSTALL_OR_REPAIR_NPM",
+          "actionReasonCode": "NPM_MISSING",
+          "category": "HOST",
+          "requirement": "REQUIRED",
+          "artifact": "HOST_NPM"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NPM_MULTIPLE_CANDIDATES",
+      "checkId": "HOST.NPM",
+      "category": "HOST",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "VERIFY_NPM_COMMAND_RESOLUTION",
+          "actionReasonCode": "NPM_MULTIPLE_CANDIDATES",
+          "category": "HOST",
+          "requirement": "REQUIRED",
+          "artifact": "HOST_NPM"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NPM_PACKAGE_MANAGER_READY",
+      "checkId": "DEPENDENCY.PACKAGE_MANAGER",
+      "category": "DEPENDENCY",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NPM_PROJECT_SHADOWED",
+      "checkId": "HOST.NPM",
+      "category": "HOST",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "VERIFY_NPM_COMMAND_RESOLUTION",
+          "actionReasonCode": "NPM_PROJECT_SHADOWED",
+          "category": "HOST",
+          "requirement": "REQUIRED",
+          "artifact": "HOST_NPM"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NPM_READY",
+      "checkId": "HOST.NPM",
+      "category": "HOST",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "NPM_VERSION_UNVERIFIED",
+      "checkId": "HOST.NPM",
+      "category": "HOST",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "VERIFY_NPM_COMMAND_RESOLUTION",
+          "actionReasonCode": "NPM_VERSION_UNVERIFIED",
+          "category": "HOST",
+          "requirement": "REQUIRED",
+          "artifact": "HOST_NPM"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_JSON_INVALID",
+      "checkId": "DEPENDENCY.PACKAGE_JSON",
+      "category": "DEPENDENCY",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "REPAIR_PACKAGE_JSON",
+          "actionReasonCode": "PACKAGE_JSON_INVALID",
+          "category": "DEPENDENCY",
+          "requirement": "REQUIRED",
+          "artifact": "package.json"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_JSON_MISSING",
+      "checkId": "DEPENDENCY.PACKAGE_JSON",
+      "category": "DEPENDENCY",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "CREATE_PACKAGE_JSON",
+          "actionReasonCode": "PACKAGE_JSON_MISSING",
+          "category": "DEPENDENCY",
+          "requirement": "REQUIRED",
+          "artifact": "package.json"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_JSON_NOT_READY",
+      "checkId": "DEPENDENCY.INSTALLED_TREE",
+      "category": "DEPENDENCY",
+      "reportStatus": "NOT_APPLICABLE",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_JSON_NOT_READY",
+      "checkId": "DEPENDENCY.LOCKFILE",
+      "category": "DEPENDENCY",
+      "reportStatus": "NOT_APPLICABLE",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_JSON_NOT_READY",
+      "checkId": "DEPENDENCY.NODE_ENGINE",
+      "category": "DEPENDENCY",
+      "reportStatus": "NOT_APPLICABLE",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_JSON_NOT_READY",
+      "checkId": "DEPENDENCY.PACKAGE_MANAGER",
+      "category": "DEPENDENCY",
+      "reportStatus": "NOT_APPLICABLE",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_JSON_READY",
+      "checkId": "DEPENDENCY.PACKAGE_JSON",
+      "category": "DEPENDENCY",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_MANAGER_INVALID",
+      "checkId": "DEPENDENCY.PACKAGE_MANAGER",
+      "category": "DEPENDENCY",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "DECLARE_NPM_PACKAGE_MANAGER",
+          "actionReasonCode": "PACKAGE_MANAGER_INVALID",
+          "category": "DEPENDENCY",
+          "requirement": "REQUIRED",
+          "artifact": "package.json"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_MANAGER_MISMATCH",
+      "checkId": "DEPENDENCY.PACKAGE_MANAGER",
+      "category": "DEPENDENCY",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "DECLARE_NPM_PACKAGE_MANAGER",
+          "actionReasonCode": "PACKAGE_MANAGER_MISMATCH",
+          "category": "DEPENDENCY",
+          "requirement": "REQUIRED",
+          "artifact": "package.json"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_MANAGER_NOT_NPM",
+      "checkId": "DEPENDENCY.PACKAGE_MANAGER",
+      "category": "DEPENDENCY",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "SELECT_SUPPORTED_NODE_PROFILE",
+          "actionReasonCode": "PACKAGE_MANAGER_NOT_NPM",
+          "category": "DEPENDENCY",
+          "requirement": "REQUIRED",
+          "artifact": "package.json"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PACKAGE_MANAGER_UNSPECIFIED",
+      "checkId": "DEPENDENCY.PACKAGE_MANAGER",
+      "category": "DEPENDENCY",
+      "reportStatus": "ACTION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "DECLARE_NPM_PACKAGE_MANAGER",
+          "actionReasonCode": "PACKAGE_MANAGER_UNSPECIFIED",
+          "category": "DEPENDENCY",
+          "requirement": "REQUIRED",
+          "artifact": "package.json"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "POWERSHELL_7_READY",
+      "checkId": "HOST.POWERSHELL",
+      "category": "HOST",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "POWERSHELL_7_REQUIRED",
+      "checkId": "HOST.POWERSHELL",
+      "category": "HOST",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "USE_POWERSHELL_7",
+          "actionReasonCode": "POWERSHELL_7_REQUIRED",
+          "category": "HOST",
+          "requirement": "REQUIRED",
+          "artifact": "HOST_POWERSHELL"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "POWERSHELL_PROFILE_NOT_SELECTED",
+      "checkId": "SHELL.SAFE_ARGV_POLICY",
+      "category": "SHELL",
+      "reportStatus": "NOT_APPLICABLE",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "POWERSHELL_SAFE_ARGV_POLICY",
+      "checkId": "SHELL.SAFE_ARGV_POLICY",
+      "category": "SHELL",
+      "reportStatus": "GUIDANCE",
+      "linkedActions": [
+        {
+          "actionId": "USE_POWERSHELL_SAFE_ARGV",
+          "actionReasonCode": "POWERSHELL_SAFE_ARGV_POLICY",
+          "category": "SHELL",
+          "requirement": "GUIDANCE",
+          "artifact": "POWERSHELL_SCRIPTS"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PROJECT_TYPE_SPECIFIED",
+      "checkId": "INPUT.PROJECT_TYPE",
+      "category": "INPUT",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "PROJECT_TYPE_UNSPECIFIED",
+      "checkId": "INPUT.PROJECT_TYPE",
+      "category": "INPUT",
+      "reportStatus": "DECISION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "DECIDE_PROJECT_TYPE",
+          "actionReasonCode": "PROJECT_TYPE_UNSPECIFIED",
+          "category": "INPUT",
+          "requirement": "REQUIRED",
+          "artifact": "NONE"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "TARGET_PLATFORM_SPECIFIED",
+      "checkId": "INPUT.TARGET_PLATFORM",
+      "category": "INPUT",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "TARGET_PLATFORM_UNSPECIFIED",
+      "checkId": "INPUT.TARGET_PLATFORM",
+      "category": "INPUT",
+      "reportStatus": "DECISION_REQUIRED",
+      "linkedActions": [
+        {
+          "actionId": "DECIDE_TARGET_PLATFORM",
+          "actionReasonCode": "TARGET_PLATFORM_UNSPECIFIED",
+          "category": "INPUT",
+          "requirement": "REQUIRED",
+          "artifact": "NONE"
+        }
+      ]
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "WINDOWS_HOST_READY",
+      "checkId": "HOST.WINDOWS",
+      "category": "HOST",
+      "reportStatus": "PASS",
+      "linkedActions": []
+    },
+    {
+      "kind": "PREFLIGHT_CHECK",
+      "sourceSurface": "PREFLIGHT_REASON",
+      "code": "WINDOWS_HOST_REQUIRED",
+      "checkId": "HOST.WINDOWS",
+      "category": "HOST",
+      "reportStatus": "BLOCKED",
+      "linkedActions": [
+        {
+          "actionId": "USE_WINDOWS_HOST",
+          "actionReasonCode": "WINDOWS_HOST_REQUIRED",
+          "category": "HOST",
+          "requirement": "REQUIRED",
+          "artifact": "HOST_WINDOWS"
+        }
+      ]
+    }
+  ]
+}

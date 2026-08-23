@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makerguard.local/schemas/project-state.schema.json",
+  "title": "MakerGuard local project state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "projectId",
+    "stateVersion",
+    "currentRun",
+    "lastEventSequence",
+    "lastEventHash",
+    "updatedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1.0"
+    },
+    "projectId": {
+      "$ref": "#/$defs/sha256"
+    },
+    "stateVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "currentRun": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/runState"
+        }
+      ]
+    },
+    "lastEventSequence": {
+      "type": "integer",
+      "minimum": -1
+    },
+    "lastEventHash": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/sha256"
+        }
+      ]
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "lastEventSequence": {
+            "const": -1
+          }
+        },
+        "required": [
+          "lastEventSequence"
+        ]
+      },
+      "then": {
+        "properties": {
+          "lastEventHash": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "lastEventHash": {
+            "$ref": "#/$defs/sha256"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "phase": {
+      "enum": [
+        "DISCOVER",
+        "CLASSIFY",
+        "PLAN",
+        "APPROVAL",
+        "EXECUTE",
+        "VERIFY",
+        "DELIVER",
+        "CLOSED"
+      ]
+    },
+    "disposition": {
+      "enum": [
+        "CONTINUE",
+        "HOLD",
+        "NEEDS_FIX",
+        "NEEDS_DECISION",
+        "BLOCKED",
+        "NO_GO",
+        "GO",
+        "CANCELLED"
+      ]
+    },
+    "lease": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ownerProcessId",
+        "ownerProcessStartedAt",
+        "hostFingerprint",
+        "acquiredAt"
+      ],
+      "properties": {
+        "ownerProcessId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ownerProcessStartedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "hostFingerprint": {
+          "$ref": "#/$defs/sha256"
+        },
+        "acquiredAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "runState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runId",
+        "runKind",
+        "phase",
+        "disposition",
+        "reasonCode",
+        "evidenceRefs",
+        "resumable",
+        "resumeFrom",
+        "attempt",
+        "lease",
+        "planHash",
+        "baselineHash",
+        "approvalId",
+        "lastActionId"
+      ],
+      "properties": {
+        "runId": {
+          "$ref": "#/$defs/uuid"
+        },
+        "runKind": {
+          "enum": [
+            "DIAGNOSTIC",
+            "CHANGE"
+          ]
+        },
+        "phase": {
+          "$ref": "#/$defs/phase"
+        },
+        "disposition": {
+          "$ref": "#/$defs/disposition"
+        },
+        "reasonCode": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+          }
+        },
+        "resumable": {
+          "type": "boolean"
+        },
+        "resumeFrom": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/phase"
+            }
+          ]
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "lease": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/lease"
+            }
+          ]
+        },
+        "planHash": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/sha256"
+            }
+          ]
+        },
+        "baselineHash": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/sha256"
+            }
+          ]
+        },
+        "approvalId": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+            }
+          ]
+        },
+        "lastActionId": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "phase": {
+                "const": "CLOSED"
+              }
+            },
+            "required": [
+              "phase"
+            ]
+          },
+          "then": {
+            "properties": {
+              "disposition": {
+                "enum": [
+                  "GO",
+                  "NO_GO",
+                  "CANCELLED"
+                ]
+              },
+              "resumable": {
+                "const": false
+              },
+              "resumeFrom": {
+                "type": "null"
+              },
+              "lease": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "disposition": {
+                "enum": [
+                  "HOLD",
+                  "NEEDS_DECISION",
+                  "BLOCKED"
+                ]
+              }
+            },
+            "required": [
+              "disposition"
+            ]
+          },
+          "then": {
+            "properties": {
+              "resumable": {
+                "const": true
+              },
+              "resumeFrom": {
+                "$ref": "#/$defs/phase"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

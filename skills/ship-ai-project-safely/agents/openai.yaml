@@ -1,0 +1,7 @@
+interface:
+  display_name: "造物护航"
+  short_description: "只读诊断 Windows 项目，并生成可交给 Codex 的完整处置任务单"
+  default_prompt: "使用 $ship-ai-project-safely 检查这个 Windows 项目，解释根因并生成 CodexTask 处置交接单；不要替我执行修复。"
+
+policy:
+  allow_implicit_invocation: false

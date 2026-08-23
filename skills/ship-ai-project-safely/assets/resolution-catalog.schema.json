@@ -1,0 +1,1091 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makerguard.dev/schemas/resolution-catalog.schema.json",
+  "title": "MakerGuard Resolution Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "catalogVersion",
+    "registryVersion",
+    "executionAvailability",
+    "declaredCounts",
+    "contentPolicy",
+    "loopContract",
+    "codeExplanations",
+    "actionExplanations",
+    "treatmentDefinitions",
+    "contextBindings"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "catalogVersion": {
+      "const": "V1.9-B1-C0b"
+    },
+    "registryVersion": {
+      "const": "V1.9-B1-C0a"
+    },
+    "executionAvailability": {
+      "const": "NOT_IMPLEMENTED"
+    },
+    "declaredCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "codeExplanations",
+        "actionExplanations",
+        "contextBindings",
+        "treatmentDefinitions"
+      ],
+      "properties": {
+        "codeExplanations": {
+          "const": 218
+        },
+        "actionExplanations": {
+          "const": 30
+        },
+        "contextBindings": {
+          "const": 269
+        },
+        "treatmentDefinitions": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        }
+      }
+    },
+    "contentPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "guidanceForm",
+        "commandsAllowed",
+        "argvAllowed",
+        "absolutePathsAllowed",
+        "urlsAllowed",
+        "credentialInputAllowed",
+        "privilegedSequencesAllowed",
+        "versionedTutorialsIncluded"
+      ],
+      "properties": {
+        "guidanceForm": {
+          "const": "CLOSED_INTENTS_WITH_NON_COMMAND_TEXT"
+        },
+        "commandsAllowed": {
+          "const": false
+        },
+        "argvAllowed": {
+          "const": false
+        },
+        "absolutePathsAllowed": {
+          "const": false
+        },
+        "urlsAllowed": {
+          "const": false
+        },
+        "credentialInputAllowed": {
+          "const": false
+        },
+        "privilegedSequencesAllowed": {
+          "const": false
+        },
+        "versionedTutorialsIncluded": {
+          "const": false
+        }
+      }
+    },
+    "loopContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "loopType",
+        "trigger",
+        "scope",
+        "successPredicate",
+        "stopCap",
+        "verification",
+        "permissions",
+        "costBudget",
+        "escalation",
+        "idempotency"
+      ],
+      "properties": {
+        "loopType": {
+          "const": "TURN_BASED"
+        },
+        "trigger": {
+          "const": "REGISTERED_CODE_QUERY"
+        },
+        "scope": {
+          "const": "TRUSTED_ASSETS_ONLY"
+        },
+        "successPredicate": {
+          "const": "TYPED_GUIDANCE_OR_TYPED_ERROR"
+        },
+        "stopCap": {
+          "const": "ONE_QUERY_NO_RETRY_120_SECONDS"
+        },
+        "verification": {
+          "const": "SCHEMA_AND_SEMANTIC_GATE"
+        },
+        "permissions": {
+          "const": "GREEN_READ_ONLY"
+        },
+        "costBudget": {
+          "const": "ZERO_NETWORK_ZERO_EXTERNAL_COST"
+        },
+        "escalation": {
+          "const": "STOP_ON_UNKNOWN_CONFLICT_OR_STALE_EVIDENCE"
+        },
+        "idempotency": {
+          "const": "SAME_INPUT_SAME_OUTPUT_NO_STATE_CHANGE"
+        }
+      }
+    },
+    "codeExplanations": {
+      "type": "array",
+      "minItems": 218,
+      "maxItems": 218,
+      "items": {
+        "$ref": "#/$defs/codeExplanation"
+      }
+    },
+    "actionExplanations": {
+      "type": "array",
+      "minItems": 30,
+      "maxItems": 30,
+      "items": {
+        "$ref": "#/$defs/actionExplanation"
+      }
+    },
+    "treatmentDefinitions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/treatmentDefinition"
+      }
+    },
+    "contextBindings": {
+      "type": "array",
+      "minItems": 269,
+      "maxItems": 269,
+      "items": {
+        "$ref": "#/$defs/contextBinding"
+      }
+    }
+  },
+  "$defs": {
+    "sourceSurface": {
+      "enum": [
+        "PREFLIGHT_REASON",
+        "DIAGNOSTIC_CODE",
+        "PREFLIGHT_INVOCATION_ERROR",
+        "DIAGNOSTIC_INVOCATION_ERROR"
+      ]
+    },
+    "code": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 96,
+      "pattern": "^[A-Z][A-Z0-9_.]*$"
+    },
+    "category": {
+      "enum": [
+        "INPUT",
+        "HOST",
+        "CONFIG",
+        "DEPENDENCY",
+        "SHELL",
+        "HOST_ENV",
+        "ENCODING",
+        "SHELL_SEMANTICS",
+        "INVOCATION"
+      ]
+    },
+    "plainText": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 320,
+      "pattern": "^[^\\r\\n]+$"
+    },
+    "codeExplanation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceSurface",
+        "code",
+        "categories",
+        "problemSummary",
+        "whyThisHappens"
+      ],
+      "properties": {
+        "sourceSurface": {
+          "$ref": "#/$defs/sourceSurface"
+        },
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/category"
+          }
+        },
+        "problemSummary": {
+          "$ref": "#/$defs/plainText"
+        },
+        "whyThisHappens": {
+          "$ref": "#/$defs/plainText"
+        }
+      }
+    },
+    "actionExplanation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actionId",
+        "plainLanguage",
+        "treatmentId"
+      ],
+      "properties": {
+        "actionId": {
+          "$ref": "#/$defs/actionId"
+        },
+        "plainLanguage": {
+          "$ref": "#/$defs/plainText"
+        },
+        "treatmentId": {
+          "$ref": "#/$defs/treatmentId"
+        }
+      }
+    },
+    "actionId": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 96,
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "treatmentId": {
+      "type": "string",
+      "minLength": 6,
+      "maxLength": 160,
+      "pattern": "^TR_[A-Z][A-Z0-9_]*$"
+    },
+    "appliesTo": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "actionId"
+          ],
+          "properties": {
+            "kind": {
+              "const": "ACTION"
+            },
+            "actionId": {
+              "$ref": "#/$defs/actionId"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "sourceSurface",
+            "code"
+          ],
+          "properties": {
+            "kind": {
+              "const": "CODE"
+            },
+            "sourceSurface": {
+              "enum": [
+                "DIAGNOSTIC_CODE",
+                "PREFLIGHT_INVOCATION_ERROR",
+                "DIAGNOSTIC_INVOCATION_ERROR"
+              ]
+            },
+            "code": {
+              "$ref": "#/$defs/code"
+            }
+          }
+        }
+      ]
+    },
+    "intentId": {
+      "enum": [
+        "ASK_USER_TO_SELECT_LINE_ENDING_POLICY",
+        "ASK_USER_TO_SELECT_PROJECT_TYPE",
+        "ASK_USER_TO_SELECT_TARGET_PLATFORM",
+        "COLLECT_MISSING_EVIDENCE",
+        "COLLECT_TRUSTED_VERSION_EVIDENCE",
+        "COMPARE_DECLARED_AND_INSTALLED_VERSION",
+        "ESCALATE_INTERNAL_FAILURE",
+        "MOVE_PROJECT_TO_LOCAL_TRUSTED_PATH",
+        "PREPARE_DEPENDENCY_METADATA_CHANGE",
+        "PREPARE_ROOT_CONFIGURATION_CHANGE",
+        "PREPARE_TEXT_NORMALIZATION",
+        "RECREATE_DEPENDENCY_STATE_MANUALLY",
+        "REDUCE_SCAN_SCOPE",
+        "REPLACE_DYNAMIC_EXECUTION_DESIGN",
+        "REQUEST_MANUAL_TOOL_SETUP",
+        "RESOLVE_COMMAND_IDENTITY",
+        "REVIEW_DEPENDENCY_DECLARATION",
+        "REVIEW_LINE_ENDINGS",
+        "REVIEW_POWERSHELL_ARGUMENT_FLOW",
+        "REVIEW_ROOT_CONFIGURATION",
+        "REVIEW_TEXT_ENCODING",
+        "SELECT_SUPPORTED_RUNTIME_PROFILE",
+        "VERIFY_EXPECTED_STATE"
+      ]
+    },
+    "treatmentStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intentId",
+        "explanation"
+      ],
+      "properties": {
+        "intentId": {
+          "$ref": "#/$defs/intentId"
+        },
+        "explanation": {
+          "$ref": "#/$defs/plainText"
+        }
+      }
+    },
+    "versionPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "sourcePriority",
+        "onMissingEvidence",
+        "onConflict",
+        "crossMajor",
+        "untrustedSource",
+        "unverifiableCompatibility",
+        "allowAutomaticUpgrade",
+        "allowAutomaticDowngrade",
+        "latestAllowed"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "NOT_APPLICABLE",
+            "EVIDENCE_BOUND"
+          ]
+        },
+        "sourcePriority": {
+          "type": "array",
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "PROJECT_DECLARATION",
+              "LOCKFILE",
+              "INSTALLED_METADATA",
+              "SELECTED_PROFILE"
+            ]
+          }
+        },
+        "onMissingEvidence": {
+          "const": "MORE_EVIDENCE_REQUIRED"
+        },
+        "onConflict": {
+          "const": "USER_DECISION_REQUIRED"
+        },
+        "crossMajor": {
+          "const": "USER_DECISION_REQUIRED"
+        },
+        "untrustedSource": {
+          "const": "MORE_EVIDENCE_REQUIRED"
+        },
+        "unverifiableCompatibility": {
+          "const": "MORE_EVIDENCE_REQUIRED"
+        },
+        "allowAutomaticUpgrade": {
+          "const": false
+        },
+        "allowAutomaticDowngrade": {
+          "const": false
+        },
+        "latestAllowed": {
+          "const": false
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "NOT_APPLICABLE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sourcePriority": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "sourcePriority": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "prerequisiteEvidence": {
+      "enum": [
+        "CALL_INPUT",
+        "FILE_BYTE_CLASSIFICATION",
+        "INSTALLED_PACKAGE_METADATA",
+        "INSTALLED_TOOL_IDENTITY",
+        "LOCAL_PATH_IDENTITY",
+        "LOCKFILE_METADATA",
+        "POWERSHELL_AST_FINDING",
+        "PROJECT_DECLARATION",
+        "ROOT_CONFIGURATION_METADATA",
+        "SCAN_BUDGET_SUMMARY",
+        "SELECTED_LINE_ENDING_POLICY",
+        "SELECTED_PROJECT_TYPE",
+        "SELECTED_RUNTIME_PROFILE",
+        "SELECTED_TARGET_PLATFORM"
+      ]
+    },
+    "artifactClass": {
+      "enum": [
+        "COMMAND_RESOLUTION_STATE",
+        "DEPENDENCY_DECLARATION",
+        "DEPENDENCY_INSTALLATION_STATE",
+        "DIAGNOSTIC_EVIDENCE",
+        "LINE_ENDING_STATE",
+        "LOCAL_CONFIGURATION",
+        "LOCKFILE",
+        "POWERSHELL_SOURCE_DESIGN",
+        "PROJECT_LOCATION",
+        "REPORT_INPUT",
+        "SCAN_SCOPE",
+        "TEXT_ENCODING_STATE",
+        "TOOL_INSTALLATION_STATE",
+        "USER_DECISION_RECORD"
+      ]
+    },
+    "verificationIntent": {
+      "enum": [
+        "RECHECK_CODE_ABSENT",
+        "RECHECK_COMMAND_IDENTITY",
+        "RECHECK_CONFIGURATION_POLICY",
+        "RECHECK_CONTEXT_STATUS",
+        "RECHECK_DEPENDENCY_CONSISTENCY",
+        "RECHECK_LINE_ENDINGS",
+        "RECHECK_SCAN_COMPLETENESS",
+        "RECHECK_TEXT_BYTES",
+        "RECHECK_VERSION_COMPATIBILITY",
+        "REPARSE_POWERSHELL_AST",
+        "RETRY_READONLY_QUERY"
+      ]
+    },
+    "rollback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strategy",
+        "evidence"
+      ],
+      "properties": {
+        "strategy": {
+          "enum": [
+            "NOT_APPLICABLE",
+            "RESTORE_BASELINE",
+            "MANUAL_RECOVERY_REQUIRED"
+          ]
+        },
+        "evidence": {
+          "enum": [
+            "NO_MUTATION",
+            "BASELINE_REQUIRED",
+            "RECOVERY_PLAN_REQUIRED"
+          ]
+        }
+      }
+    },
+    "stopCondition": {
+      "enum": [
+        "BASELINE_MISSING",
+        "CONFLICTING_VERSION_EVIDENCE",
+        "CROSS_MAJOR_CHANGE",
+        "MISSING_VERSION_EVIDENCE",
+        "PRIVILEGE_REQUIRED",
+        "REMOTE_SYSTEM_REQUIRED",
+        "REPEATED_UNCHANGED_FAILURE",
+        "SCOPE_DRIFT",
+        "SECRET_OR_PRIVATE_DATA_RISK",
+        "UNSUPPORTED_PROJECT_STATE",
+        "UNTRUSTED_SOURCE",
+        "UNVERIFIABLE_COMPATIBILITY",
+        "VERIFICATION_FAILED"
+      ]
+    },
+    "treatmentDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "treatmentId",
+        "appliesTo",
+        "title",
+        "developerOutcome",
+        "handlingMode",
+        "futureRiskLevel",
+        "approvalPolicy",
+        "reversibility",
+        "versionPolicy",
+        "prerequisiteEvidence",
+        "steps",
+        "expectedArtifactClasses",
+        "verificationIntents",
+        "rollback",
+        "stopConditions"
+      ],
+      "properties": {
+        "treatmentId": {
+          "$ref": "#/$defs/treatmentId"
+        },
+        "appliesTo": {
+          "$ref": "#/$defs/appliesTo"
+        },
+        "title": {
+          "$ref": "#/$defs/plainText"
+        },
+        "developerOutcome": {
+          "$ref": "#/$defs/plainText"
+        },
+        "handlingMode": {
+          "enum": [
+            "USER_DECISION_REQUIRED",
+            "MANUAL_REQUIRED",
+            "AUTOMATION_CANDIDATE",
+            "UNSUPPORTED"
+          ]
+        },
+        "futureRiskLevel": {
+          "enum": [
+            "GREEN",
+            "YELLOW",
+            "RED"
+          ]
+        },
+        "approvalPolicy": {
+          "enum": [
+            "NOT_APPLICABLE",
+            "VERSIONED_REQUIRED",
+            "ITEMIZED_REQUIRED"
+          ]
+        },
+        "reversibility": {
+          "enum": [
+            "NOT_APPLICABLE",
+            "PROVEN",
+            "UNPROVEN"
+          ]
+        },
+        "versionPolicy": {
+          "$ref": "#/$defs/versionPolicy"
+        },
+        "prerequisiteEvidence": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/prerequisiteEvidence"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/treatmentStep"
+          }
+        },
+        "expectedArtifactClasses": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/artifactClass"
+          }
+        },
+        "verificationIntents": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/verificationIntent"
+          }
+        },
+        "rollback": {
+          "$ref": "#/$defs/rollback"
+        },
+        "stopConditions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/stopCondition"
+          }
+        },
+        "manualReason": {
+          "$ref": "#/$defs/plainText"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "handlingMode": {
+                "const": "AUTOMATION_CANDIDATE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "futureRiskLevel": {
+                "enum": [
+                  "GREEN",
+                  "YELLOW"
+                ]
+              },
+              "approvalPolicy": {
+                "const": "VERSIONED_REQUIRED"
+              },
+              "reversibility": {
+                "const": "PROVEN"
+              },
+              "rollback": {
+                "properties": {
+                  "strategy": {
+                    "const": "RESTORE_BASELINE"
+                  },
+                  "evidence": {
+                    "const": "BASELINE_REQUIRED"
+                  }
+                }
+              }
+            },
+            "not": {
+              "required": [
+                "manualReason"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "handlingMode": {
+                "enum": [
+                  "MANUAL_REQUIRED",
+                  "UNSUPPORTED"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "manualReason"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "handlingMode": {
+                "const": "USER_DECISION_REQUIRED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "futureRiskLevel": {
+                "const": "GREEN"
+              },
+              "approvalPolicy": {
+                "const": "ITEMIZED_REQUIRED"
+              },
+              "reversibility": {
+                "const": "NOT_APPLICABLE"
+              },
+              "rollback": {
+                "properties": {
+                  "strategy": {
+                    "const": "NOT_APPLICABLE"
+                  },
+                  "evidence": {
+                    "const": "NO_MUTATION"
+                  }
+                }
+              }
+            },
+            "not": {
+              "required": [
+                "manualReason"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "futureRiskLevel": {
+                "const": "RED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "handlingMode": {
+                "enum": [
+                  "MANUAL_REQUIRED",
+                  "UNSUPPORTED"
+                ]
+              },
+              "approvalPolicy": {
+                "const": "ITEMIZED_REQUIRED"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "linkedAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actionId",
+        "actionReasonCode",
+        "category",
+        "requirement",
+        "artifact"
+      ],
+      "properties": {
+        "actionId": {
+          "$ref": "#/$defs/actionId"
+        },
+        "actionReasonCode": {
+          "$ref": "#/$defs/code"
+        },
+        "category": {
+          "enum": [
+            "INPUT",
+            "HOST",
+            "CONFIG",
+            "DEPENDENCY",
+            "SHELL"
+          ]
+        },
+        "requirement": {
+          "enum": [
+            "REQUIRED",
+            "GUIDANCE"
+          ]
+        },
+        "artifact": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      }
+    },
+    "preflightCheckContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "sourceSurface",
+        "code",
+        "checkId",
+        "category",
+        "reportStatus",
+        "linkedActions"
+      ],
+      "properties": {
+        "kind": {
+          "const": "PREFLIGHT_CHECK"
+        },
+        "sourceSurface": {
+          "const": "PREFLIGHT_REASON"
+        },
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "checkId": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_.]*$"
+        },
+        "category": {
+          "enum": [
+            "INPUT",
+            "HOST",
+            "CONFIG",
+            "DEPENDENCY",
+            "SHELL"
+          ]
+        },
+        "reportStatus": {
+          "enum": [
+            "PASS",
+            "ACTION_REQUIRED",
+            "DECISION_REQUIRED",
+            "BLOCKED",
+            "NOT_APPLICABLE",
+            "GUIDANCE"
+          ]
+        },
+        "linkedActions": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/linkedAction"
+          }
+        }
+      }
+    },
+    "preflightActionContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "sourceSurface",
+        "code",
+        "actionId",
+        "category",
+        "requirement",
+        "artifact"
+      ],
+      "properties": {
+        "kind": {
+          "const": "PREFLIGHT_ACTION"
+        },
+        "sourceSurface": {
+          "const": "PREFLIGHT_REASON"
+        },
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "actionId": {
+          "$ref": "#/$defs/actionId"
+        },
+        "category": {
+          "enum": [
+            "INPUT",
+            "HOST",
+            "CONFIG",
+            "DEPENDENCY",
+            "SHELL"
+          ]
+        },
+        "requirement": {
+          "enum": [
+            "REQUIRED",
+            "GUIDANCE"
+          ]
+        },
+        "artifact": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      }
+    },
+    "diagnosticContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "sourceSurface",
+        "code",
+        "category",
+        "severity",
+        "issueKind",
+        "allowedReportLocations"
+      ],
+      "properties": {
+        "kind": {
+          "const": "DIAGNOSTIC"
+        },
+        "sourceSurface": {
+          "const": "DIAGNOSTIC_CODE"
+        },
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "category": {
+          "enum": [
+            "HOST_ENV",
+            "DEPENDENCY",
+            "ENCODING",
+            "SHELL_SEMANTICS"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "ERROR",
+            "WARNING",
+            "INFO"
+          ]
+        },
+        "issueKind": {
+          "enum": [
+            "HOST_ENVIRONMENT",
+            "DEPENDENCY_METADATA",
+            "ENCODING_ANALYSIS",
+            "SHELL_AST",
+            "COVERAGE_LIMIT"
+          ]
+        },
+        "allowedReportLocations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "FINDINGS",
+              "FILE_ANALYSIS_ISSUE",
+              "SHELL_ANALYSIS_ISSUE"
+            ]
+          }
+        }
+      }
+    },
+    "invocationErrorContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "sourceSurface",
+        "code"
+      ],
+      "properties": {
+        "kind": {
+          "const": "INVOCATION_ERROR"
+        },
+        "sourceSurface": {
+          "enum": [
+            "PREFLIGHT_INVOCATION_ERROR",
+            "DIAGNOSTIC_INVOCATION_ERROR"
+          ]
+        },
+        "code": {
+          "$ref": "#/$defs/code"
+        }
+      }
+    },
+    "emissionContext": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/preflightCheckContext"
+        },
+        {
+          "$ref": "#/$defs/preflightActionContext"
+        },
+        {
+          "$ref": "#/$defs/diagnosticContext"
+        },
+        {
+          "$ref": "#/$defs/invocationErrorContext"
+        }
+      ]
+    },
+    "contextBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contextId",
+        "emissionContext",
+        "effectiveRequirement"
+      ],
+      "properties": {
+        "contextId": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 4096,
+          "pattern": "^CTX_[0-9A-F]+$"
+        },
+        "emissionContext": {
+          "$ref": "#/$defs/emissionContext"
+        },
+        "effectiveRequirement": {
+          "enum": [
+            "NONE",
+            "OPTIONAL",
+            "REQUIRED"
+          ]
+        },
+        "treatmentIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/treatmentId"
+          }
+        },
+        "noActionReason": {
+          "$ref": "#/$defs/plainText"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "effectiveRequirement": {
+                "const": "NONE"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "noActionReason"
+            ],
+            "not": {
+              "required": [
+                "treatmentIds"
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "treatmentIds"
+            ],
+            "not": {
+              "required": [
+                "noActionReason"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

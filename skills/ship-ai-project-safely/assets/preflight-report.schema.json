@@ -1,0 +1,953 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makerguard.local/schemas/preflight-report.schema.json",
+  "title": "MakerGuard V1.8-B1-R0 read-only project readiness report",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/report"
+    },
+    {
+      "$ref": "#/$defs/invocationError"
+    }
+  ],
+  "$defs": {
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "preflightVersion",
+        "ok",
+        "generatedAt",
+        "mode",
+        "inputs",
+        "project",
+        "environment",
+        "configuration",
+        "dependencies",
+        "readiness",
+        "overallDisposition",
+        "checks",
+        "preparationPlan",
+        "summary",
+        "limitations",
+        "safety"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "preflightVersion": {
+          "const": "V1.8-B1-R0"
+        },
+        "ok": {
+          "const": true
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "mode": {
+          "const": "READ_ONLY"
+        },
+        "inputs": {
+          "$ref": "#/$defs/inputs"
+        },
+        "project": {
+          "$ref": "#/$defs/project"
+        },
+        "environment": {
+          "$ref": "#/$defs/environment"
+        },
+        "configuration": {
+          "$ref": "#/$defs/configuration"
+        },
+        "dependencies": {
+          "$ref": "#/$defs/dependencies"
+        },
+        "readiness": {
+          "enum": [
+            "READY",
+            "ACTIONS_REQUIRED",
+            "DECISIONS_REQUIRED",
+            "BLOCKED"
+          ]
+        },
+        "overallDisposition": {
+          "enum": [
+            "CONTINUE",
+            "HOLD"
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/check"
+          }
+        },
+        "preparationPlan": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/action"
+          }
+        },
+        "summary": {
+          "$ref": "#/$defs/summary"
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "ROOT_CONFIG_ONLY",
+              "NO_PROJECT_CODE_EXECUTION",
+              "NO_PACKAGE_SCRIPT_PARSING",
+              "NO_FULL_EDITORCONFIG_OVERRIDE_PROOF",
+              "NO_FULL_GITATTRIBUTES_OVERRIDE_PROOF"
+            ]
+          }
+        },
+        "safety": {
+          "$ref": "#/$defs/safety"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "readiness": {
+                "const": "READY"
+              }
+            },
+            "required": [
+              "readiness"
+            ]
+          },
+          "then": {
+            "properties": {
+              "overallDisposition": {
+                "const": "CONTINUE"
+              },
+              "summary": {
+                "properties": {
+                  "actionRequiredCount": {
+                    "const": 0
+                  },
+                  "decisionRequiredCount": {
+                    "const": 0
+                  },
+                  "blockedCount": {
+                    "const": 0
+                  },
+                  "requiredActionCount": {
+                    "const": 0
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "overallDisposition": {
+                "const": "HOLD"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "readiness": {
+                "const": "ACTIONS_REQUIRED"
+              }
+            },
+            "required": [
+              "readiness"
+            ]
+          },
+          "then": {
+            "properties": {
+              "summary": {
+                "properties": {
+                  "actionRequiredCount": {
+                    "minimum": 1
+                  },
+                  "decisionRequiredCount": {
+                    "const": 0
+                  },
+                  "blockedCount": {
+                    "const": 0
+                  },
+                  "requiredActionCount": {
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "readiness": {
+                "const": "DECISIONS_REQUIRED"
+              }
+            },
+            "required": [
+              "readiness"
+            ]
+          },
+          "then": {
+            "properties": {
+              "summary": {
+                "properties": {
+                  "decisionRequiredCount": {
+                    "minimum": 1
+                  },
+                  "blockedCount": {
+                    "const": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "readiness": {
+                "const": "BLOCKED"
+              }
+            },
+            "required": [
+              "readiness"
+            ]
+          },
+          "then": {
+            "properties": {
+              "summary": {
+                "properties": {
+                  "blockedCount": {
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "invocationError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "preflightVersion",
+        "ok",
+        "errorCode"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "preflightVersion": {
+          "const": "V1.8-B1-R0"
+        },
+        "ok": {
+          "const": false
+        },
+        "errorCode": {
+          "enum": [
+            "PREFLIGHT_FORMAT_UNSUPPORTED",
+            "PREFLIGHT_PROJECT_TYPE_UNSUPPORTED",
+            "PREFLIGHT_TARGET_PLATFORM_UNSUPPORTED",
+            "PREFLIGHT_LINE_ENDING_POLICY_UNSUPPORTED",
+            "PROJECT_PATH_NOT_FILESYSTEM",
+            "PROJECT_PATH_REMOTE_UNSUPPORTED",
+            "PROJECT_PATH_REPARSE_REFUSED",
+            "PROJECT_PATH_NOT_DIRECTORY",
+            "PROJECT_PATH_UNAVAILABLE",
+            "PREFLIGHT_REPORT_TOO_LARGE",
+            "PREFLIGHT_INTERNAL_ERROR"
+          ]
+        }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "projectType",
+        "targetPlatform",
+        "lineEndingPolicy"
+      ],
+      "properties": {
+        "projectType": {
+          "enum": [
+            "Unspecified",
+            "Generic",
+            "NodeNpm",
+            "PowerShell",
+            "NodeNpmPowerShell"
+          ]
+        },
+        "targetPlatform": {
+          "enum": [
+            "Unspecified",
+            "Windows",
+            "CrossPlatform"
+          ]
+        },
+        "lineEndingPolicy": {
+          "enum": [
+            "Unspecified",
+            "LF",
+            "CRLF"
+          ]
+        }
+      }
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pathKind",
+        "pathFingerprint",
+        "containsNonAscii"
+      ],
+      "properties": {
+        "pathKind": {
+          "const": "LOCAL_DIRECTORY"
+        },
+        "pathFingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "containsNonAscii": {
+          "type": "boolean"
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform",
+        "powershell",
+        "tools"
+      ],
+      "properties": {
+        "platform": {
+          "enum": [
+            "WINDOWS",
+            "OTHER"
+          ]
+        },
+        "powershell": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "edition",
+            "version",
+            "supported"
+          ],
+          "properties": {
+            "edition": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^[0-9]+(?:\\.[0-9]+){1,3}$"
+            },
+            "supported": {
+              "type": "boolean"
+            }
+          }
+        },
+        "tools": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/tool"
+          }
+        }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "status",
+        "candidateCount",
+        "versionStatus",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "enum": [
+            "git",
+            "node",
+            "npm"
+          ]
+        },
+        "status": {
+          "enum": [
+            "FOUND",
+            "MISSING",
+            "PROJECT_SHADOWED"
+          ]
+        },
+        "candidateCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "versionStatus": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "SKIP"
+          ]
+        },
+        "version": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9][0-9A-Za-z.+_-]{0,79}$"
+            }
+          ]
+        }
+      }
+    },
+    "configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "editorConfig",
+        "gitAttributes"
+      ],
+      "properties": {
+        "editorConfig": {
+          "$ref": "#/$defs/editorConfig"
+        },
+        "gitAttributes": {
+          "$ref": "#/$defs/gitAttributes"
+        }
+      }
+    },
+    "fileStatus": {
+      "enum": [
+        "MISSING",
+        "VALID",
+        "REPARSE",
+        "NOT_FILE",
+        "OVERSIZED",
+        "INVALID_UTF8",
+        "INVALID_TEXT",
+        "UNREADABLE"
+      ]
+    },
+    "matchStatus": {
+      "enum": [
+        "NOT_CHECKED",
+        "MATCH",
+        "MISSING",
+        "MISMATCH"
+      ]
+    },
+    "editorConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fileStatus",
+        "root",
+        "charset",
+        "lineEnding",
+        "finalNewline"
+      ],
+      "properties": {
+        "fileStatus": {
+          "$ref": "#/$defs/fileStatus"
+        },
+        "root": {
+          "$ref": "#/$defs/matchStatus"
+        },
+        "charset": {
+          "$ref": "#/$defs/matchStatus"
+        },
+        "lineEnding": {
+          "$ref": "#/$defs/matchStatus"
+        },
+        "finalNewline": {
+          "$ref": "#/$defs/matchStatus"
+        }
+      }
+    },
+    "gitAttributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fileStatus",
+        "expectedEol",
+        "canonicalRule"
+      ],
+      "properties": {
+        "fileStatus": {
+          "$ref": "#/$defs/fileStatus"
+        },
+        "expectedEol": {
+          "enum": [
+            "UNSPECIFIED",
+            "LF",
+            "CRLF"
+          ]
+        },
+        "canonicalRule": {
+          "$ref": "#/$defs/matchStatus"
+        }
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applicable",
+        "packageJsonStatus",
+        "declaredPackageManager",
+        "effectivePackageManager",
+        "lockfileStatus",
+        "directDeclaredCount",
+        "nodeModulesStatus",
+        "nodeEngineStatus"
+      ],
+      "properties": {
+        "applicable": {
+          "type": "boolean"
+        },
+        "packageJsonStatus": {
+          "enum": [
+            "NOT_CHECKED",
+            "NOT_FOUND",
+            "INVALID",
+            "VALID"
+          ]
+        },
+        "declaredPackageManager": {
+          "enum": [
+            "NOT_CHECKED",
+            "UNSPECIFIED",
+            "UNKNOWN",
+            "npm",
+            "pnpm",
+            "yarn",
+            "bun"
+          ]
+        },
+        "effectivePackageManager": {
+          "enum": [
+            "NOT_CHECKED",
+            "UNDETERMINED",
+            "npm",
+            "pnpm",
+            "yarn",
+            "bun"
+          ]
+        },
+        "lockfileStatus": {
+          "enum": [
+            "NOT_CHECKED",
+            "NOT_APPLICABLE",
+            "NOT_FOUND",
+            "PRESENT",
+            "PARTIAL",
+            "MISMATCH",
+            "INVALID",
+            "VALID"
+          ]
+        },
+        "directDeclaredCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "nodeModulesStatus": {
+          "enum": [
+            "NOT_CHECKED",
+            "NOT_REQUIRED",
+            "MISSING",
+            "INVALID",
+            "UNVERIFIED",
+            "READY"
+          ]
+        },
+        "nodeEngineStatus": {
+          "enum": [
+            "NOT_CHECKED",
+            "NOT_DECLARED",
+            "MISMATCH",
+            "UNVERIFIED",
+            "READY"
+          ]
+        }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "category",
+        "status",
+        "reasonCode"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "INPUT.PROJECT_TYPE",
+            "INPUT.TARGET_PLATFORM",
+            "INPUT.LINE_ENDING_POLICY",
+            "HOST.WINDOWS",
+            "HOST.POWERSHELL",
+            "HOST.GIT",
+            "HOST.NODE",
+            "HOST.NPM",
+            "CONFIG.EDITORCONFIG_FILE",
+            "CONFIG.EDITORCONFIG_ROOT",
+            "CONFIG.EDITORCONFIG_CHARSET",
+            "CONFIG.EDITORCONFIG_LINE_ENDING",
+            "CONFIG.EDITORCONFIG_FINAL_NEWLINE",
+            "CONFIG.GITATTRIBUTES_FILE",
+            "CONFIG.GITATTRIBUTES_EOL",
+            "DEPENDENCY.PACKAGE_JSON",
+            "DEPENDENCY.PACKAGE_MANAGER",
+            "DEPENDENCY.LOCKFILE",
+            "DEPENDENCY.NODE_ENGINE",
+            "DEPENDENCY.INSTALLED_TREE",
+            "SHELL.SAFE_ARGV_POLICY"
+          ]
+        },
+        "category": {
+          "enum": [
+            "INPUT",
+            "HOST",
+            "CONFIG",
+            "DEPENDENCY",
+            "SHELL"
+          ]
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "ACTION_REQUIRED",
+            "DECISION_REQUIRED",
+            "BLOCKED",
+            "NOT_APPLICABLE",
+            "GUIDANCE"
+          ]
+        },
+        "reasonCode": {
+          "$ref": "#/$defs/reasonCode"
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sequence",
+        "actionId",
+        "category",
+        "requirement",
+        "reasonCode",
+        "artifact"
+      ],
+      "properties": {
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "actionId": {
+          "enum": [
+            "DECIDE_PROJECT_TYPE",
+            "DECIDE_TARGET_PLATFORM",
+            "DECIDE_LINE_ENDING_POLICY",
+            "USE_WINDOWS_HOST",
+            "USE_POWERSHELL_7",
+            "INSTALL_OR_REPAIR_GIT",
+            "VERIFY_GIT_COMMAND_RESOLUTION",
+            "INSTALL_OR_REPAIR_NODE",
+            "VERIFY_NODE_COMMAND_RESOLUTION",
+            "INSTALL_OR_REPAIR_NPM",
+            "VERIFY_NPM_COMMAND_RESOLUTION",
+            "CREATE_EDITORCONFIG",
+            "REVIEW_EDITORCONFIG",
+            "UPDATE_EDITORCONFIG",
+            "CREATE_GITATTRIBUTES",
+            "REVIEW_GITATTRIBUTES",
+            "UPDATE_GITATTRIBUTES",
+            "CREATE_PACKAGE_JSON",
+            "REPAIR_PACKAGE_JSON",
+            "SELECT_SUPPORTED_NODE_PROFILE",
+            "DECLARE_NPM_PACKAGE_MANAGER",
+            "RESOLVE_LOCKFILE_CONFLICT",
+            "GENERATE_NPM_LOCKFILE",
+            "REPAIR_NPM_LOCKFILE",
+            "DECLARE_NODE_ENGINE",
+            "ALIGN_NODE_VERSION",
+            "INSTALL_NPM_DEPENDENCIES",
+            "REPAIR_NODE_MODULES",
+            "REVIEW_DEPENDENCY_VERSION_RANGES",
+            "USE_POWERSHELL_SAFE_ARGV"
+          ]
+        },
+        "category": {
+          "enum": [
+            "INPUT",
+            "HOST",
+            "CONFIG",
+            "DEPENDENCY",
+            "SHELL"
+          ]
+        },
+        "requirement": {
+          "enum": [
+            "REQUIRED",
+            "GUIDANCE"
+          ]
+        },
+        "reasonCode": {
+          "$ref": "#/$defs/reasonCode"
+        },
+        "artifact": {
+          "enum": [
+            "NONE",
+            "HOST_WINDOWS",
+            "HOST_POWERSHELL",
+            "HOST_GIT",
+            "HOST_NODE",
+            "HOST_NPM",
+            ".editorconfig",
+            ".gitattributes",
+            "package.json",
+            "package-lock.json",
+            "node_modules",
+            "NODE_DEPENDENCIES",
+            "POWERSHELL_SCRIPTS"
+          ]
+        }
+      }
+    },
+    "reasonCode": {
+      "enum": [
+        "PROJECT_TYPE_UNSPECIFIED",
+        "PROJECT_TYPE_SPECIFIED",
+        "TARGET_PLATFORM_UNSPECIFIED",
+        "TARGET_PLATFORM_SPECIFIED",
+        "LINE_ENDING_POLICY_UNSPECIFIED",
+        "LINE_ENDING_POLICY_SPECIFIED",
+        "WINDOWS_HOST_READY",
+        "WINDOWS_HOST_REQUIRED",
+        "POWERSHELL_7_READY",
+        "POWERSHELL_7_REQUIRED",
+        "GIT_MISSING",
+        "GIT_PROJECT_SHADOWED",
+        "GIT_VERSION_UNVERIFIED",
+        "GIT_MULTIPLE_CANDIDATES",
+        "GIT_READY",
+        "NODE_MISSING",
+        "NODE_PROJECT_SHADOWED",
+        "NODE_VERSION_UNVERIFIED",
+        "NODE_MULTIPLE_CANDIDATES",
+        "NODE_READY",
+        "NPM_MISSING",
+        "NPM_PROJECT_SHADOWED",
+        "NPM_VERSION_UNVERIFIED",
+        "NPM_MULTIPLE_CANDIDATES",
+        "NPM_READY",
+        "EDITORCONFIG_MISSING",
+        "EDITORCONFIG_REPARSE",
+        "EDITORCONFIG_NOT_FILE",
+        "EDITORCONFIG_OVERSIZED",
+        "EDITORCONFIG_INVALID_UTF8",
+        "EDITORCONFIG_INVALID_TEXT",
+        "EDITORCONFIG_UNREADABLE",
+        "EDITORCONFIG_UNSAFE",
+        "EDITORCONFIG_UTF8_BOUNDED",
+        "EDITORCONFIG_ROOT_MISSING",
+        "EDITORCONFIG_ROOT_MISMATCH",
+        "EDITORCONFIG_ROOT_READY",
+        "EDITORCONFIG_CHARSET_MISSING",
+        "EDITORCONFIG_CHARSET_MISMATCH",
+        "EDITORCONFIG_CHARSET_READY",
+        "EDITORCONFIG_LINE_ENDING_MISSING",
+        "EDITORCONFIG_LINE_ENDING_MISMATCH",
+        "EDITORCONFIG_LINE_ENDING_READY",
+        "EDITORCONFIG_FINAL_NEWLINE_MISSING",
+        "EDITORCONFIG_FINAL_NEWLINE_MISMATCH",
+        "EDITORCONFIG_FINAL_NEWLINE_READY",
+        "EDITORCONFIG_BASELINE_MISMATCH",
+        "EDITORCONFIG_FILE_NOT_READY",
+        "GITATTRIBUTES_MISSING",
+        "GITATTRIBUTES_REPARSE",
+        "GITATTRIBUTES_NOT_FILE",
+        "GITATTRIBUTES_OVERSIZED",
+        "GITATTRIBUTES_INVALID_UTF8",
+        "GITATTRIBUTES_INVALID_TEXT",
+        "GITATTRIBUTES_UNREADABLE",
+        "GITATTRIBUTES_UNSAFE",
+        "GITATTRIBUTES_UTF8_BOUNDED",
+        "GITATTRIBUTES_EOL_MISSING",
+        "GITATTRIBUTES_EOL_MISMATCH",
+        "GITATTRIBUTES_EOL_READY",
+        "GITATTRIBUTES_BASELINE_MISMATCH",
+        "GITATTRIBUTES_FILE_NOT_READY",
+        "NODE_PROFILE_NOT_SELECTED",
+        "PACKAGE_JSON_MISSING",
+        "PACKAGE_JSON_INVALID",
+        "PACKAGE_JSON_READY",
+        "PACKAGE_JSON_NOT_READY",
+        "PACKAGE_MANAGER_NOT_NPM",
+        "PACKAGE_MANAGER_UNSPECIFIED",
+        "PACKAGE_MANAGER_INVALID",
+        "PACKAGE_MANAGER_MISMATCH",
+        "NPM_PACKAGE_MANAGER_READY",
+        "LOCKFILE_MANAGER_CONFLICT",
+        "MULTIPLE_NPM_LOCKFILES",
+        "LOCKFILE_PACKAGE_MISMATCH",
+        "LOCKFILE_ROOT_UNVERIFIED",
+        "LOCKFILE_INVALID",
+        "LOCKFILE_MISSING",
+        "LOCKFILE_NOT_REQUIRED_NO_DEPENDENCIES",
+        "NPM_LOCKFILE_READY",
+        "NODE_ENGINE_NOT_DECLARED",
+        "NODE_ENGINE_READY",
+        "NODE_ENGINE_MISMATCH",
+        "NODE_ENGINE_UNVERIFIED",
+        "NODE_MODULES_NOT_REQUIRED_NO_DEPENDENCIES",
+        "NODE_MODULES_REPARSE_UNVERIFIED",
+        "NODE_MODULES_INVALID",
+        "NODE_MODULES_MISSING",
+        "DEPENDENCY_RANGE_UNVERIFIED",
+        "NODE_MODULES_READY",
+        "POWERSHELL_SAFE_ARGV_POLICY",
+        "POWERSHELL_PROFILE_NOT_SELECTED"
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "passCount",
+        "actionRequiredCount",
+        "decisionRequiredCount",
+        "blockedCount",
+        "notApplicableCount",
+        "guidanceCount",
+        "requiredActionCount",
+        "guidanceActionCount"
+      ],
+      "properties": {
+        "passCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "actionRequiredCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "decisionRequiredCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "blockedCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "notApplicableCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "guidanceCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "requiredActionCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        },
+        "guidanceActionCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "isolationMode",
+        "versionProcessEnvironment",
+        "trustedToolVersionProbeRequested",
+        "networkOperationRequested",
+        "dependencyInstallRequested",
+        "projectCodeExecutionRequested",
+        "sensitiveFileReadRequested",
+        "projectFileWriteRequested",
+        "projectFileContentEmitted",
+        "absoluteProjectPathEmitted"
+      ],
+      "properties": {
+        "isolationMode": {
+          "const": "TRUSTED_LOCAL_NO_OS_SANDBOX"
+        },
+        "versionProcessEnvironment": {
+          "const": "ALLOWLISTED_NONSECRET"
+        },
+        "trustedToolVersionProbeRequested": {
+          "const": true
+        },
+        "networkOperationRequested": {
+          "const": false
+        },
+        "dependencyInstallRequested": {
+          "const": false
+        },
+        "projectCodeExecutionRequested": {
+          "const": false
+        },
+        "sensitiveFileReadRequested": {
+          "const": false
+        },
+        "projectFileWriteRequested": {
+          "const": false
+        },
+        "projectFileContentEmitted": {
+          "const": false
+        },
+        "absoluteProjectPathEmitted": {
+          "const": false
+        }
+      }
+    }
+  }
+}
